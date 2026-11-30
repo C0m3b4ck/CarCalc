@@ -47,6 +47,14 @@ set -euo pipefail
 cd "$(dirname "$0")"
 ROOT="$PWD"
 
+# Local cross toolchains from setup_toolchains.sh (see 000_DO_NOT_COMMIT).
+for tool_dir in /tmp/opencode/carcalc-tools/osxcross/target/bin /tmp/opencode/carcalc-tools/llvm-mingw/bin; do
+    if [[ -d "$tool_dir" ]]; then
+        PATH="$tool_dir:$PATH"
+    fi
+done
+export PATH
+
 RELEASE_DIR="${RELEASE_DIR:-$ROOT/release}"
 BUILD_ROOT="${STAGE_BUILD_ROOT:-$ROOT/.stage-build}"
 
@@ -58,6 +66,19 @@ die() {
     exit 1
 }
 
+# Prefer the first tool that is actually installed; callers can still override
+# with the matching MACOS_X64_* variables.
+first_tool() {
+    local candidate
+    for candidate in "$@"; do
+        if command -v "$candidate" >/dev/null 2>&1; then
+            printf '%s' "$candidate"
+            return 0
+        fi
+    done
+    printf '%s' "$1"
+}
+
 missing_tools() {
     local tool result=""
     for tool in "$@"; do
@@ -66,15 +87,16 @@ missing_tools() {
     printf '%s' "$result"
 }
 
-# Returns 2 when tools are missing so the caller can pass that through and
+# Returns 3 when tools are missing so the caller can pass that through and
 # let stage_target() mark the target as skipped instead of aborting the run.
+# Code 2 is deliberately reserved: build tools use it for real failures.
 require_tools() {
     local missing
     missing=$(missing_tools "$@")
     if [[ -n "$missing" ]]; then
         echo "==> SKIPPED $CURRENT_TARGET: missing tool(s): $missing" >&2
         SKIPPED+=("$CURRENT_TARGET: missing tool(s): $missing")
-        return 2
+        return 3
     fi
     return 0
 }
@@ -165,6 +187,9 @@ archive_target() {
             if [[ -z "$sfx_stub" && -f /usr/lib/7zip/7z.sfx ]]; then
                 sfx_stub=/usr/lib/7zip/7z.sfx
             fi
+            if [[ -z "$sfx_stub" && -f /tmp/opencode/carcalc-tools/7z-extra/7z.sfx ]]; then
+                sfx_stub=/tmp/opencode/carcalc-tools/7z-extra/7z.sfx
+            fi
             if command -v 7z >/dev/null 2>&1 && [[ -n "$sfx_stub" && -f "$sfx_stub" ]]; then
                 archive="$RELEASE_DIR/$target.exe"
                 rm -f "$archive"
@@ -235,7 +260,7 @@ stage_target() {
     CURRENT_TARGET="$target"
     mkdir -p "$dir"
     "$builder" "$dest" || rc=$?
-    if [[ "$rc" -eq 2 ]]; then
+    if [[ "$rc" -eq 3 ]]; then
         local ext
         rm -rf "$dir"
         for ext in tar.gz zip 7z exe cab; do
@@ -256,8 +281,16 @@ stage_target() {
 
 linux_cross_x11_root() {
     local root="${CARCALC_LINUX_X11_ROOT:-}"
-    if [[ -z "$root" && -d /tmp/opencode/carcalc-tools/linux-x11-sysroot ]]; then
-        root=/tmp/opencode/carcalc-tools/linux-x11-sysroot
+    local candidate
+    if [[ -z "$root" ]]; then
+        for candidate in \
+            /tmp/opencode/carcalc-tools/linux-x11-sysroot \
+            /tmp/opencode/carcalc-tools/linux-x11-sysroot-i386; do
+            if [[ -d "$candidate" ]]; then
+                root="$candidate"
+                break
+            fi
+        done
     fi
     printf '%s' "$root"
 }
@@ -289,6 +322,18 @@ set(CMAKE_FIND_ROOT_PATH_MODE_PROGRAM NEVER)
 set(CMAKE_FIND_ROOT_PATH_MODE_LIBRARY ONLY)
 set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ONLY)
 EOF
+    # Cross sysroots do not always put headers where CMake's X11 finder
+    # looks. Point it at the sysroot include directory explicitly.
+    if [[ -f "$x11_root/usr/include/X11/Xlib.h" ]]; then
+        local var
+        for var in X11_X11_INCLUDE_PATH X11_Xext_INCLUDE_PATH \
+                   X11_Xinerama_INCLUDE_PATH X11_Xcursor_INCLUDE_PATH \
+                   X11_Xfixes_INCLUDE_PATH X11_Xft_INCLUDE_PATH \
+                   X11_Xrender_INCLUDE_PATH FONTCONFIG_INCLUDE_DIR; do
+            printf 'set(%s "%s/usr/include" CACHE PATH "")\n' \
+                "$var" "$x11_root" >> "$file"
+        done
+    fi
     echo "$file"
 }
 
@@ -305,6 +350,8 @@ build_linux_x86() {
     local ar="${LINUX_X86_AR:-i686-linux-gnu-ar}"
     local toolchain
     local x11_root
+    local cflags="${CARCALC_EXTRA_CFLAGS:-}"
+    local cxxflags="${CARCALC_EXTRA_CXXFLAGS:-}"
     local ldflags="${CARCALC_EXTRA_LDFLAGS:-}"
 
     require_tools "$cc" "$cxx" "$ar" cmake || return $?
@@ -312,8 +359,14 @@ build_linux_x86() {
     if [[ -n "$x11_root" && -d "$x11_root/usr/lib/i386-linux-gnu" ]]; then
         ldflags="$ldflags -L$x11_root/usr/lib/i386-linux-gnu"
     fi
+    if [[ -n "$x11_root" && -f "$x11_root/usr/include/X11/Xlib.h" ]]; then
+        cflags="$cflags -I$x11_root/usr/include"
+        cxxflags="$cxxflags -I$x11_root/usr/include"
+    fi
     toolchain=$(write_linux_toolchain linux-x86 i686-linux-gnu i686 "$cc" "$cxx")
     CARCALC_CMAKE_TOOLCHAIN_FILE="$toolchain" \
+    CARCALC_EXTRA_CFLAGS="$cflags" \
+    CARCALC_EXTRA_CXXFLAGS="$cxxflags" \
     CARCALC_EXTRA_LDFLAGS="$ldflags" \
     BUILD_DIR="$BUILD_ROOT/linux-x86" CC="$cc" CXX="$cxx" AR="$ar" \
     CLEAN=0 OUT="$dest" ./build_full.sh
@@ -336,7 +389,7 @@ build_linux_arm() {
         echo "==> SKIPPED $CURRENT_TARGET: missing target-architecture X11/curl/OpenSSL development libraries" >&2
         echo "    install libssl-dev:$triple and set CARCALC_LINUX_X11_ROOT to a sysroot containing libX11/libXext/libcurl/libssl" >&2
         SKIPPED+=("$CURRENT_TARGET: missing target-architecture X11/curl/OpenSSL development libraries")
-        return 2
+        return 3
     fi
     if [[ -d "$x11_root/usr/lib/$triple" ]]; then
         ldflags="$ldflags -L$x11_root/usr/lib/$triple"
@@ -420,9 +473,9 @@ build_windows_mobile_arm() {
 
 build_macos_x64_legacy() {
     local dest="$1"
-    local cc="${MACOS_X64_CC:-x86_64-apple-darwin-clang}"
-    local cxx="${MACOS_X64_CXX:-x86_64-apple-darwin-clang++}"
-    local ar="${MACOS_X64_AR:-x86_64-apple-darwin-ar}"
+    local cc="${MACOS_X64_CC:-${CC:-$(first_tool x86_64-apple-darwin20.4-clang x86_64-apple-darwin-clang)}}"
+    local cxx="${MACOS_X64_CXX:-${CXX:-$(first_tool x86_64-apple-darwin20.4-clang++ x86_64-apple-darwin-clang++)}}"
+    local ar="${MACOS_X64_AR:-${AR:-$(first_tool x86_64-apple-darwin20.4-ar x86_64-apple-darwin-ar)}}"
     local deployment="${MACOS_DEPLOYMENT_TARGET:-10.15}"
     local stdlib="${MACOS_STDLIB:-libc++}"
     local build_dir="$BUILD_ROOT/macos-x64-legacy"
