@@ -14,8 +14,8 @@ IMAGE_RAW="$IMAGE_DIR/NK.bin.load-0x800010c0.raw"
 DISK="$ROOT/disk.img"
 STAGE="$ROOT/stage"
 
-RELEASE_DIR="$REPO/release/windows-mobile-arm"
-CAB="$REPO/release/windows-mobile-arm.cab"
+RELEASE_DIR="${RELEASE_DIR:-$REPO/release/windows-mobile-arm}"
+CAB="${CAB:-$REPO/release/windows-mobile-arm.cab}"
 EXE_NAME="CarCalc-mobile-arm920.exe"
 
 IMAGE_URL='https://github.com/Milek7/wince-qemu/releases/download/2022-04-17/NK.bin.entry-0x800010c0.zip'
@@ -30,6 +30,9 @@ usage: $0 [--dry-run] [--image FILE] [--memsize MB] [--no-autorun]
   --image FILE    use a local flat CE ARM image instead of the cached download
   --memsize MB    guest RAM in MB (default: 256)
   --no-autorun    stage the files but do not start CarCalc automatically
+
+Set QEMU_EXTRA_ARGS to pass extra flags to qemu-system-arm, for example
+QEMU_EXTRA_ARGS='-display none' for a headless boot test.
 
 The default card layout is:
 
@@ -101,34 +104,7 @@ else
     image="$IMAGE_RAW"
 fi
 
-[[ -d "$RELEASE_DIR" ]] || {
-    echo "ERROR: missing $RELEASE_DIR; run ./stage_release.sh first" >&2
-    exit 1
-}
-[[ -f "$CAB" ]] || {
-    echo "ERROR: missing $CAB; run ./stage_release.sh first" >&2
-    exit 1
-}
-[[ -f "$RELEASE_DIR/$EXE_NAME" ]] || {
-    echo "ERROR: missing $RELEASE_DIR/$EXE_NAME" >&2
-    exit 1
-}
-
-if command -v file >/dev/null 2>&1; then
-    exe_type="$(file -b "$RELEASE_DIR/$EXE_NAME")"
-    case "$exe_type" in
-        *PE32*ARM*) ;;
-        *)
-            echo "ERROR: $EXE_NAME is not a PE32 ARM Windows CE executable" >&2
-            echo "  file: $exe_type" >&2
-            exit 1
-            ;;
-    esac
-fi
-if ! grep -aq 'MSCE' "$CAB"; then
-    echo "ERROR: $CAB is not an MSCE Windows CE installer CAB" >&2
-    exit 1
-fi
+"$ROOT/verify.sh"
 
 check_sha256() {
     local expected="$1"
@@ -248,6 +224,13 @@ qemu_cmd=(
     -device virtio-blk-device,drive=d0
     -serial stdio
 )
+
+# Extra QEMU flags, e.g. QEMU_EXTRA_ARGS='-display none' for headless tests
+# or '-vnc :0' when running on a machine without a local console.
+if [[ -n "${QEMU_EXTRA_ARGS:-}" ]]; then
+    read -r -a qemu_extra <<< "$QEMU_EXTRA_ARGS"
+    qemu_cmd+=( "${qemu_extra[@]}" )
+fi
 
 if [[ -z "$image_override" ]]; then
     fetch_image

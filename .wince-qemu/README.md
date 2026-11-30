@@ -11,6 +11,13 @@ Only these scripts and this README are tracked.
 
 ## Requirements
 
+If you do not already have a Windows CE device or emulator, `run.sh` can create
+a local one for you. On Debian/Ubuntu:
+
+```bash
+sudo apt-get install -y qemu-system-arm qemu-utils mtools curl unzip
+```
+
 - `qemu-system-arm`
 - `qemu-img`
 - `mformat`, `mmd`, `mcopy`, `mdir` (mtools)
@@ -20,16 +27,24 @@ Only these scripts and this README are tracked.
 
 ## Run
 
-From the repository root:
+From the repository root, after `./stage_release.sh`:
 
 ```bash
+./.wince-qemu/verify.sh          # validate the PE32 ARM exe and MSCE CAB
 ./.wince-qemu/run.sh --dry-run   # stage the card and print the QEMU command
 ./.wince-qemu/run.sh             # boot the emulator and start CarCalc
 ```
 
+The first real (or dry) run downloads and SHA256-verifies a public Windows CE 7
+ARM image into `image/`; subsequent runs reuse the cached file. The generated
+256 MB Storage Card is `disk.img`. Both are gitignored.
+
 `--image FILE` uses a local flat CE ARM image (`NK*.raw`) instead of the cached
 public image. `--memsize MB` changes guest RAM. `--no-autorun` stages the files
-without launching CarCalc automatically.
+without launching CarCalc automatically. For a headless smoke test use
+`QEMU_EXTRA_ARGS='-display none' ./.wince-qemu/run.sh` (or `'-vnc :0'` on a
+machine without a local console). If your release was staged elsewhere, set
+`RELEASE_DIR` and `CAB` when calling `verify.sh` / `run.sh`.
 
 ## What is on the Storage Card
 

@@ -87,9 +87,6 @@ export MACOS_STDLIB=libc++
 export WINDOWS_ARM64_CXX=/tmp/opencode/carcalc-tools/llvm-mingw/bin/aarch64-w64-mingw32-g++
 export WINDOWS_ARM64_CC=/tmp/opencode/carcalc-tools/llvm-mingw/bin/aarch64-w64-mingw32-gcc
 export WINDOWS_ARM64_WINDRES=/tmp/opencode/carcalc-tools/llvm-mingw/bin/aarch64-w64-mingw32-windres
-export WINDOWS_MOBILE_CXX=/tmp/opencode/carcalc-tools/llvm-mingw/bin/armv7-w64-mingw32-g++
-export WINDOWS_MOBILE_CC=/tmp/opencode/carcalc-tools/llvm-mingw/bin/armv7-w64-mingw32-gcc
-export WINDOWS_MOBILE_WINDRES=/tmp/opencode/carcalc-tools/llvm-mingw/bin/armv7-w64-mingw32-windres
 export SFX_STUB=/tmp/opencode/carcalc-tools/7z-extra/7z.sfx
 export CARCALC_LINUX_X11_ROOT=/tmp/opencode/carcalc-tools/linux-x11-sysroot
 ./stage_release.sh
@@ -111,27 +108,44 @@ autorun directory. `WINDOWS_MOBILE_CE_WORK_DIR` and
 `WINDOWS_MOBILE_CE_BUILD_DIR` override the cached toolchain and patched build
 directories.
 
-### Windows Mobile emulator
+### Windows CE / Mobile emulator (if you don't have one)
 
-The working mobile emulator is QEMU-based and lives in `.wince-qemu/`. It boots
-a Windows CE 7 ARM image, mounts a virtual Storage Card containing the CAB and
-the CarCalc ARM files, and launches `CarCalc-mobile-arm920.exe` from the CE
-autorun directory. Large images and generated disk files stay gitignored.
-After `./stage_release.sh`:
+You do **not** need a physical Windows Mobile device or a preinstalled emulator
+to test the CE build. `.wince-qemu/` creates a local QEMU emulator from a public
+Windows CE 7 ARM image and mounts the CarCalc files on a virtual Storage Card.
+
+Install the emulator prerequisites once:
 
 ```bash
-./.wince-qemu/run.sh --dry-run
-./.wince-qemu/run.sh
+sudo apt-get install -y qemu-system-arm qemu-utils mtools curl unzip
 ```
 
-The CAB is visible on the card as `CarCalc.cab`, under `Installers\`, and under
-its full architecture-labelled name, so it is easy to find in File Explorer.
-`--image FILE` uses a local CE ARM image instead of the cached public one,
-`--memsize MB` changes RAM, and `--no-autorun` only stages the files. See
-`.wince-qemu/README.md` for the full card layout.
+Then, after `./stage_release.sh` has produced `release/windows-mobile-arm/`:
 
-The older Microsoft Device Emulator scripts remain in `.wince-emulator/` for
-reference, but the QEMU launcher is the supported path here.
+```bash
+./.wince-qemu/verify.sh          # checks the PE32 ARM exe and MSCE CAB
+./.wince-qemu/run.sh --dry-run   # stages the card and prints the QEMU command
+./.wince-qemu/run.sh             # boots CE and auto-starts CarCalc
+```
+
+`run.sh` downloads and SHA256-verifies the CE image on first use; the image and
+the generated `disk.img` stay gitignored under `.wince-qemu/`. The card contains
+`CarCalc-mobile-arm920.exe`, the databases, translations and the CAB. CE autorun
+launches the executable at boot; the CAB is also under `Installers\` if you want
+to run the installer from File Explorer.
+
+If you already have a licensed CE ARM image, use `--image /path/to/NK.raw` to
+skip the download. `--memsize MB` changes RAM, `--no-autorun` only stages the
+files, and `QEMU_EXTRA_ARGS='-display none' ./.wince-qemu/run.sh` performs a
+headless boot smoke test. `RELEASE_DIR` and `CAB` can point `verify.sh` /
+`run.sh` at a release staged in a custom folder. See `.wince-qemu/README.md`
+for the full card layout.
+
+The older Microsoft Device Emulator 2.0 + Windows Mobile 6 image path is kept
+in `.wince-emulator/` (`fetch.sh` → `prepare.sh` → `check.sh` → `run-wine.sh`,
+or `run-windows.bat` on Windows). Its Microsoft downloads must be obtained
+legally and are never redistributed. See `.wince-emulator/README.md` for that
+setup; the QEMU launcher above is the supported path here.
 
 ### Native (Linux)
 

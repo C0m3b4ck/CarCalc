@@ -27,6 +27,7 @@ release/
 .wince-qemu/*
 !.wince-qemu/README.md
 !.wince-qemu/run.sh
+!.wince-qemu/verify.sh
 
 # Optional local cross-toolchain downloads (staging setup uses /tmp/opencode by default)
 .cross-tools/
