@@ -50,7 +50,7 @@ ROOT="$PWD"
 # Local cross toolchains from setup_toolchains.sh (see 000_DO_NOT_COMMIT).
 for tool_dir in /tmp/opencode/carcalc-tools/osxcross/target/bin /tmp/opencode/carcalc-tools/llvm-mingw/bin; do
     if [[ -d "$tool_dir" ]]; then
-        PATH="$tool_dir:$PATH"
+        PATH="$PATH:$tool_dir"
     fi
 done
 export PATH
