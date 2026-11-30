@@ -93,14 +93,14 @@ private:
 };
 } // namespace carcalc_ui
 using RightAlignedInput = carcalc_ui::RightAlignedField<Fl_Input>;
-using RightAlignedOutput = carcalc_ui::RightAlignedField<Fl_Output>;
-} {public global
+using RightAlignedOutput = carcalc_ui::RightAlignedField<Fl_Output>;} {public global
 }
+
 Function {make_window()} {open
 } {
   Fl_Window {} {
     label CarCalc open
-    xywh {103 131 491 382} type Double hide resizable
+    xywh {328 130 491 382} type Double resizable visible
   } {
     Fl_Menu_Bar mnu_bar {
       xywh {0 0 490 20}
@@ -148,12 +148,12 @@ Function {make_window()} {open
         xywh {30 30 34 24}
       }
     }
-    Fl_Group grp_selectcar {
-      xywh {0 19 490 362} hide
+    Fl_Group grp_selectcar {open
+      xywh {0 19 490 362}
     } {
       Fl_Text_Display {} {
         label {Select Car Model}
-        xywh {60 50 50 5} labelsize 21 align 513
+        xywh {14 45 148 0} labelsize 19 align 513
       }
       Fl_Browser lst_car_models {
         callback {browser_cb(lst_car_models, 0)}
@@ -162,7 +162,7 @@ Function {make_window()} {open
       }
       Fl_Text_Display {} {
         label {Select Car Engine}
-        xywh {60 135 50 10} labelsize 21 align 513
+        xywh {10 135 156 0} labelsize 19 align 513
       }
       Fl_Browser lst_car_engines {
         callback {browser_cb(lst_car_engines, 1)}
@@ -192,8 +192,8 @@ Function {make_window()} {open
         xywh {420 110 69 25} labelsize 17
       }
       Fl_Text_Display {} {
-        label {Select Car Gearbox}
-        xywh {70 220 50 10} labelsize 21 align 513
+        label {Select Car Gearbox} selected
+        xywh {14 220 173 0} labelsize 19 align 513
       }
       Fl_Browser lst_car_gearboxes {
         callback {browser_cb(lst_car_gearboxes, 2)}
@@ -243,16 +243,16 @@ Function {make_window()} {open
       } {}
       Fl_Output lbl_fuel_usage {
         label {Fuel usage:}
-        tooltip {Fuel usage is shown in litres per kilometre (L/km). The database stores it per 100 km, so the displayed value is divided by 100.}
-        xywh {390 277 95 28} class RightAlignedOutput
+        tooltip {Fuel usage is shown in litres per kilometre (L/km). The database stores it per 100 km, so the displayed value is divided by 100.} xywh {390 277 95 28}
+        class RightAlignedOutput
       }
     }
     Fl_Group grp_calculate {
-      xywh {-8 20 498 361}
+      xywh {-8 20 498 361} hide
     } {
       Fl_Text_Display {} {
         label {Calculate Fuel-Related}
-        xywh {145 38 205 0} labelsize 18
+        xywh {141 47 200 0} labelsize 18
         class Fl_Output
       }
       Fl_Button btn_select_car {
@@ -276,54 +276,57 @@ Function {make_window()} {open
       }
       Fl_Input txt_urban_usage {
         label {Urban:}
-        tooltip {Fuel usage in litres per kilometre (L/km); the database stores it per 100 km.}
-        xywh {55 47 105 28} class RightAlignedInput
+        tooltip {Fuel usage in litres per kilometre (L/km); the database stores it per 100 km.} xywh {55 47 105 28}
+        class RightAlignedInput
       }
       Fl_Input txt_exurban_usage {
         label {Exurban:}
-        tooltip {Fuel usage in litres per kilometre (L/km); the database stores it per 100 km.}
-        xywh {225 47 80 28} class RightAlignedInput
+        tooltip {Fuel usage in litres per kilometre (L/km); the database stores it per 100 km.} xywh {225 47 80 28}
+        class RightAlignedInput
       }
       Fl_Input txt_mixed_usage {
         label {Mixed:}
-        tooltip {Fuel usage in litres per kilometre (L/km); the database stores it per 100 km.}
-        xywh {405 47 80 28} class RightAlignedInput
+        tooltip {Fuel usage in litres per kilometre (L/km); the database stores it per 100 km.} xywh {405 47 80 28}
+        class RightAlignedInput
       }
       Fl_Input txt_co2_emission {
         label {Co2 emission:}
-        xywh {100 77 80 28} class RightAlignedInput
+        xywh {100 77 80 28} labelsize 13
+        class RightAlignedInput
       }
       Fl_Input txt_price {
         label {Price:}
-        xywh {225 77 80 28} class RightAlignedInput
+        xywh {225 77 80 28}
+        class RightAlignedInput
       }
       Fl_Input txt_distance_driven {
         label {Trip distance:}
-        xywh {405 77 80 28} class RightAlignedInput
+        xywh {405 77 80 28}
+        class RightAlignedInput
       }
       Fl_Text_Display {} {
         label {Car Info}
-        xywh {170 124 190 1} labelsize 18
+        xywh {170 130 190 0} labelsize 18
         class Fl_Output
       }
       Fl_Text_Display {} {
         label {Model name:}
-        xywh {1 157 115 0} labelsize 17 align 5
+        xywh {13 155 106 0} labelsize 17 align 5
         class Fl_Output
       }
       Fl_Text_Display {} {
         label {Engine:}
-        xywh {-8 180 84 0} labelsize 17 align 5
+        xywh {8 180 62 0} labelsize 17 align 5
         class Fl_Output
       }
       Fl_Text_Display {} {
         label {Gearbox:}
-        xywh {0 205 96 0} labelsize 17 align 5
+        xywh {10 205 75 0} labelsize 17 align 5
         class Fl_Output
       }
       Fl_Text_Display {} {
         label {Class:}
-        xywh {1 230 50 0} labelsize 17 align 5
+        xywh {10 230 50 0} labelsize 17 align 5
         class Fl_Output
       }
       Fl_Text_Display lbl_modelname_calculate {
@@ -339,24 +342,24 @@ Function {make_window()} {open
         class Fl_Output
       }
       Fl_Text_Display lbl_class_calculate {
-        xywh {55 210 90 20}
+        xywh {60 210 90 20}
         class Fl_Output
       }
       Fl_Choice cbo_units_calculate {
-        label {Units: } open
+        label {Units: }
         xywh {60 110 100 20} down_box BORDER_BOX labelsize 16
       } {}
       Fl_Text_Display {} {
         label {Gov. price:}
-        xywh {345 43 95 0} labelsize 13 align 517
+        xywh {345 43 65 0} labelsize 13 align 517
         class Fl_Output
       }
       Fl_Output lbl_fuel_price_calculate {
-        xywh {425 23 60 20}
+        xywh {414 23 70 20}
       }
       Fl_Text_Display {} {
         label {Fuel type:}
-        xywh {315 230 85 0} labelsize 16 align 5
+        xywh {325 230 85 0} labelsize 16 align 5
         class Fl_Output
       }
       Fl_Text_Display lbl_fueltype_calculate {
@@ -365,7 +368,7 @@ Function {make_window()} {open
       }
       Fl_Text_Display {} {
         label {Urban:}
-        xywh {5 285 75 0} align 5
+        xywh {20 285 75 0} align 5
         class Fl_Output
       }
       Fl_Text_Display lbl_urban_calculate {
@@ -374,7 +377,7 @@ Function {make_window()} {open
       }
       Fl_Text_Display {} {
         label {Exurban:}
-        xywh {160 285 90 0} align 5
+        xywh {180 285 90 0} align 5
         class Fl_Output
       }
       Fl_Text_Display lbl_exurban_calculate {
@@ -383,7 +386,7 @@ Function {make_window()} {open
       }
       Fl_Text_Display {} {
         label {Mixed:}
-        xywh {325 285 81 0} align 5
+        xywh {344 285 81 0} align 5
         class Fl_Output
       }
       Fl_Text_Display lbl_mixed_calculate {
@@ -392,16 +395,16 @@ Function {make_window()} {open
       }
       Fl_Text_Display {} {
         label {Price:}
-        xywh {175 308 55 0} align 5
+        xywh {185 307 55 0} align 5
         class Fl_Output
       }
       Fl_Text_Display lbl_average_price_calculate {
-        xywh {225 290 100 20}
+        xywh {225 290 105 20}
         class Fl_Output
       }
       Fl_Text_Display {} {
         label {Units:}
-        xywh {334 315 71 0} labelsize 15 align 5
+        xywh {350 310 71 0} labelsize 15 align 5
         class Fl_Output
       }
       Fl_Text_Display lbl_units_calculate {
@@ -419,7 +422,7 @@ Function {make_window()} {open
       }
       Fl_Text_Display {} {
         label {Co2 emission:}
-        xywh {0 310 90 0} align 5
+        xywh {10 310 81 0} labelsize 13 align 5
         class Fl_Output
       }
       Fl_Text_Display lbl_co2emission_calculate {
@@ -432,30 +435,30 @@ Function {make_window()} {open
         class Fl_Output
       }
       Fl_Text_Display lbl_urban_price_calculate {
-        xywh {85 315 80 20}
+        xywh {85 315 85 20}
         class Fl_Output
       }
       Fl_Text_Display {} {
         label {Exurban price:}
-        xywh {165 335 100 0} labelsize 12 align 5
+        xywh {171 335 100 0} labelsize 12 align 5
         class Fl_Output
       }
       Fl_Text_Display lbl_exurban_price_calculate {
-        xywh {255 315 75 20}
+        xywh {260 315 70 20}
         class Fl_Output
       }
       Fl_Text_Display {} {
         label {Mixed price:}
-        xywh {324 335 92 0} labelsize 13 align 5
+        xywh {334 335 76 0} labelsize 13 align 5
         class Fl_Output
       }
       Fl_Text_Display lbl_mixed_price_calculate {
-        xywh {410 315 80 20}
+        xywh {414 315 76 20}
         class Fl_Output
       }
       Fl_Text_Display {} {
         label {Urban price:}
-        xywh {0 335 80 0} labelsize 13 align 5
+        xywh {11 335 74 0} labelsize 13 align 5
         class Fl_Output
       }
     }
@@ -1454,7 +1457,7 @@ void download_selected_database()
     fl_alert("%s", message.c_str());
   }
 }} {
-  comment {Includes all necessary headers for the entire program} selected private global
+  comment {Includes all necessary headers for the entire program} private global
 }
 
 Function {action_cb(Fl_Widget*, void *data)} {
