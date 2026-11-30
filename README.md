@@ -50,13 +50,18 @@ The dataset is published under **Licence Ouverte / Open Licence 2.0**; see
 
 `./stage_release.sh` builds each target from source into `release/<target>/`,
 then writes an archive beside each folder: `.tar.gz` for Linux/macOS, and
-`.zip`, `.7z`, plus a self-extracting `.exe` (when a Windows SFX module is
-available) for Windows targets. The two ARM Windows targets also get a `.cab`:
+`.zip`, `.7z`, a self-extracting `.exe` (when a Windows SFX module is
+available) and a `.cab` for every Windows target. Executable names carry the
+architecture: `CarCalc-x86.exe`, `CarCalc-x64.exe`, `CarCalc-x64-legacy.exe`,
+`CarCalc-arm64.exe` and `CarCalc-mobile-arm920.exe`. Each staged folder also
+contains `ARCHITECTURE.txt` naming the exact CPU and package type; this file
+is included in every archive and CAB.
+
 `windows-mobile-arm.cab` is a Windows CE/Mobile installer package (MSCE
-control file, installs into `\Program Files\CarCalc` and adds a Start Menu
-link), while `windows-arm64.cab` is a plain CAB archive of the desktop ARM64
-release. Targets whose toolchain is missing are listed as skipped; the rest
-still build. The script never commits, tags or uploads anything.
+control file, processor type 2336 / ARM920T, installs into
+`\Program Files\CarCalc` and adds a Start Menu link). The other Windows CABs
+are plain archives. Targets whose toolchain is missing are listed as skipped;
+the rest still build. The script never commits, tags or uploads anything.
 
 Install the Linux cross compilers first:
 
@@ -99,8 +104,34 @@ The Windows ARM compilers are set per target instead of prepending
 `llvm-mingw/bin` to `PATH`, so the system x86/x64 MinGW builds keep using the
 matching `libgcc`. `SFX_STUB` is optional; without it the self-extracting
 Windows archives are skipped while ZIP and 7z are still produced. The Windows
-Mobile target emits PE32 ARM with subsystem 4.20; full Windows CE runtime
-compatibility needs a CE SDK.
+Mobile target uses `compile_windows_ce.sh` with CeGCC 0.59.1 to emit a genuine
+ARM920T/ARMv4T PE32 with subsystem 4.20. Its MSCE installer CAB declares
+processor type 2336. The QEMU emulator stages the same executable in its CE7
+autorun directory. `WINDOWS_MOBILE_CE_WORK_DIR` and
+`WINDOWS_MOBILE_CE_BUILD_DIR` override the cached toolchain and patched build
+directories.
+
+### Windows Mobile emulator
+
+The working mobile emulator is QEMU-based and lives in `.wince-qemu/`. It boots
+a Windows CE 7 ARM image, mounts a virtual Storage Card containing the CAB and
+the CarCalc ARM files, and launches `CarCalc-mobile-arm920.exe` from the CE
+autorun directory. Large images and generated disk files stay gitignored.
+After `./stage_release.sh`:
+
+```bash
+./.wince-qemu/run.sh --dry-run
+./.wince-qemu/run.sh
+```
+
+The CAB is visible on the card as `CarCalc.cab`, under `Installers\`, and under
+its full architecture-labelled name, so it is easy to find in File Explorer.
+`--image FILE` uses a local CE ARM image instead of the cached public one,
+`--memsize MB` changes RAM, and `--no-autorun` only stages the files. See
+`.wince-qemu/README.md` for the full card layout.
+
+The older Microsoft Device Emulator scripts remain in `.wince-emulator/` for
+reference, but the QEMU launcher is the supported path here.
 
 ### Native (Linux)
 

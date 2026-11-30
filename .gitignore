@@ -12,8 +12,21 @@ prog_asan
 release/
 .stage-build/
 
-# Local Windows CE / Windows Mobile emulator workspace (large downloads and images)
-.wince-emulator/
+# Local Windows CE / Windows Mobile emulator workspace. Track only the small
+# setup/launcher scripts and documentation; downloads, extracted ROM images,
+# Wine prefixes and staged binaries stay local.
+.wince-emulator/*
+!.wince-emulator/README.md
+!.wince-emulator/fetch.sh
+!.wince-emulator/prepare.sh
+!.wince-emulator/check.sh
+!.wince-emulator/run-wine.sh
+!.wince-emulator/run-windows.bat
+
+# QEMU Windows CE 7 ARM emulator workspace. Track only the launcher and docs.
+.wince-qemu/*
+!.wince-qemu/README.md
+!.wince-qemu/run.sh
 
 # Optional local cross-toolchain downloads (staging setup uses /tmp/opencode by default)
 .cross-tools/
@@ -22,6 +35,9 @@ llvm-mingw/
 7z-extra/
 *.sdk.tar.xz
 *.sfx
+
+# Local, ignored release automation: builds, notes and published assets.
+000_DO_NOT_COMMIT/
 
 # Generated v2 build outputs and runtime data copies
 ui_v2/CarCalc_v2

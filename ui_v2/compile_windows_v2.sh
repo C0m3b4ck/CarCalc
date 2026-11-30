@@ -2,7 +2,15 @@
 # Cross-compile the isolated v2 GUI for Windows. The original root UI is not
 # compiled or modified by this script.
 set -euo pipefail
-cd "$(dirname "$0")"
+# Resolve symlinks before cd: a launcher in /bin would otherwise make all
+# relative source/dependency paths below point at /bin instead of the repo.
+CARCALC_SCRIPT_SOURCE="${BASH_SOURCE[0]}"
+while [[ -L "$CARCALC_SCRIPT_SOURCE" ]]; do
+    CARCALC_SCRIPT_DIR="$(cd -P "$(dirname "$CARCALC_SCRIPT_SOURCE")" && pwd)"
+    CARCALC_SCRIPT_SOURCE="$(readlink "$CARCALC_SCRIPT_SOURCE")"
+    [[ "$CARCALC_SCRIPT_SOURCE" = /* ]] || CARCALC_SCRIPT_SOURCE="$CARCALC_SCRIPT_DIR/$CARCALC_SCRIPT_SOURCE"
+done
+cd "$(cd -P "$(dirname "$CARCALC_SCRIPT_SOURCE")" && pwd)"
 
 ROOT="$PWD/.."
 CXX="${CXX:-x86_64-w64-mingw32-g++}"

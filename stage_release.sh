@@ -7,20 +7,23 @@
 #   STAGE_CLEAN=1 ./stage_release.sh
 #
 # Every target is compiled from source. The script never uses git/GitHub,
-# never commits or tags, and never uploads or publishes anything. Windows
-# ARM targets additionally get a .cab package beside the staged directory.
+# never commits or tags, and never uploads or publishes anything. Executable
+# names include their architecture; every Windows target also gets a matching
+# .cab package beside the staged directory.
 #
 # Targets staged (one subdirectory each):
 #   linux-x86           32-bit x86 Linux ELF
 #   linux-x64           64-bit x86 Linux ELF
-#   windows-x64         modern x86_64 Windows PE32+
-#   windows-x86-legacy  Windows 2000+ PE32 (existing legacy builder)
-#   windows-x64-legacy  legacy x86_64 Windows PE32+ (subsystem 5.02 / XP x64)
+#   windows-x64         modern x86_64 Windows PE32+ -> CarCalc-x64.exe
+#   windows-x86-legacy  Windows 2000+ PE32 -> CarCalc-x86.exe
+#   windows-x64-legacy  legacy x86_64 PE32+ -> CarCalc-x64-legacy.exe
 #   macos-x64-legacy    legacy x86_64 macOS (deployment target 10.15 by default)
 #   linux-arm           Linux ARM; defaults to AArch64 (see LINUX_ARM_* below)
-#   windows-arm64       Windows ARM64 PE32+ (CAB archive)
-#   windows-mobile-arm  legacy Windows Mobile/CE PE32 ARM (subsystem 4.20,
-#                       installable CAB with MSCE control file)
+#   windows-arm64       Windows ARM64 PE32+ -> CarCalc-arm64.exe
+#   windows-mobile-arm  Windows CE PE32 ARM920T -> CarCalc-mobile-arm920.exe
+#
+# Windows CABs: desktop targets get a plain archive CAB; windows-mobile-arm
+# gets a Windows CE installer CAB declaring processor type 2336 (ARM920T).
 #
 # A target whose cross toolchain is not installed is skipped with a clear
 # message; the remaining targets are still built. Supply a matching toolchain
@@ -34,7 +37,7 @@
 #   MACOS_SDKROOT, MACOS_STDLIB
 #   WINDOWS_X64_CXX/CC/WINDRES, WINDOWS_X86_LEGACY_CXX/CC/AR/WINDRES
 #   WINDOWS_X64_LEGACY_CXX/CC/WINDRES, WINDOWS_ARM64_TRIPLE/CXX/CC/WINDRES
-#   WINDOWS_MOBILE_TRIPLE/CXX/CC/WINDRES, SFX_STUB
+#   WINDOWS_MOBILE_CE_WORK_DIR, WINDOWS_MOBILE_CE_BUILD_DIR, SFX_STUB
 #
 # Cross targets need matching MinGW/macOS/ARM toolchains and cross libraries.
 # For curl on cross targets, set PKG_CONFIG_LIBDIR or CARCALC_EXTRA_CXXFLAGS /
@@ -78,7 +81,9 @@ require_tools() {
 
 stage_assets() {
     local dir="$1"
-    local name
+    local target="$2"
+    local exe="$3"
+    local name cpu package_type cab_line="n/a"
 
     mkdir -p "$dir"
     for name in LICENSE cars.db cars_en.db cars_pl.db THIRD_PARTY_LICENSES.md; do
@@ -89,6 +94,36 @@ stage_assets() {
     rm -rf "$dir/translations" "$dir/licenses"
     [[ ! -d translations ]] || cp -a translations "$dir/translations"
     [[ ! -d licenses ]] || cp -a licenses "$dir/licenses"
+
+    case "$target" in
+        linux-x86)          cpu='32-bit x86 (i686)' ;;
+        linux-x64)          cpu='64-bit x86 (x86_64)' ;;
+        linux-arm)          cpu='ARM64 (AArch64)' ;;
+        macos-x64-legacy)   cpu='64-bit x86 (x86_64)' ;;
+        windows-x86-legacy) cpu='32-bit x86 (i686)' ;;
+        windows-x64)        cpu='64-bit x86 (x86_64)' ;;
+        windows-x64-legacy) cpu='64-bit x86 (x86_64)' ;;
+        windows-arm64)      cpu='ARM64 (AArch64)' ;;
+        windows-mobile-arm) cpu='ARM920T / ARMv4T (Windows Mobile processor type 2336)' ;;
+        *)                  cpu="$target" ;;
+    esac
+    if [[ "$target" == windows-mobile-arm ]]; then
+        package_type='Windows CE/Mobile installer CAB (MSCE control file)'
+        cab_line="$target.cab"
+    elif [[ "$target" == windows-* ]]; then
+        package_type='plain CAB archive (desktop Windows)'
+        cab_line="$target.cab"
+    else
+        package_type='tar.gz archive'
+    fi
+    cat > "$dir/ARCHITECTURE.txt" <<EOF
+CarCalc release package
+Target:     $target
+CPU:        $cpu
+Executable: $exe
+CAB:        $cab_line
+Package:    $package_type
+EOF
 }
 
 archive_target() {
@@ -96,6 +131,13 @@ archive_target() {
     local dir="$RELEASE_DIR/$target"
     local archive sfx_stub=""
     local made=0
+    local ext
+
+    # Remove formats left by an earlier run so a skipped tool cannot leave a
+    # stale archive behind.
+    for ext in tar.gz zip 7z exe cab; do
+        rm -f "$RELEASE_DIR/$target.$ext"
+    done
 
     # Archives live beside the target folders, never inside them, so an
     # archive can never include itself. Windows targets get ZIP for broad
@@ -141,10 +183,7 @@ archive_target() {
                 [[ -s "$archive" ]] || die "failed to create archive for $target"
                 echo "==> archived $archive"
             fi
-            case "$target" in
-                windows-arm64)      cabinet_target "$target" arm64 ;;
-                windows-mobile-arm) cabinet_target "$target" mobile ;;
-            esac
+            cabinet_target "$target"
             ;;
         *)
             archive="$RELEASE_DIR/$target.tar.gz"
@@ -158,17 +197,29 @@ archive_target() {
 
 cabinet_target() {
     local target="$1"
-    local mode="$2"
+    local mode="archive"
+    local arch="" exe=""
     local archive="$RELEASE_DIR/$target.cab"
+    local -a args=()
+
+    case "$target" in
+        windows-mobile-arm)
+            mode=installer
+            arch=arm920
+            exe=CarCalc-mobile-arm920.exe
+            ;;
+    esac
 
     if ! command -v python3 >/dev/null 2>&1; then
         echo "==> python3 not found; skipped CAB for $target" >&2
         return 0
     fi
     rm -f "$archive"
-    python3 "$ROOT/make_cab.py" --mode "$mode" \
-        --source "$RELEASE_DIR/$target" --output "$archive" \
-        || die "failed to create CAB for $target"
+    args=(--mode "$mode" --source "$RELEASE_DIR/$target" --output "$archive")
+    if [[ "$mode" == installer ]]; then
+        args+=(--arch "$arch" --exe "$exe")
+    fi
+    python3 "$ROOT/make_cab.py" "${args[@]}" || die "failed to create CAB for $target"
     [[ -s "$archive" ]] || die "failed to create CAB for $target"
     echo "==> archived $archive"
 }
@@ -185,7 +236,11 @@ stage_target() {
     mkdir -p "$dir"
     "$builder" "$dest" || rc=$?
     if [[ "$rc" -eq 2 ]]; then
+        local ext
         rm -rf "$dir"
+        for ext in tar.gz zip 7z exe cab; do
+            rm -f "$RELEASE_DIR/$target.$ext"
+        done
         return 0
     fi
     [[ "$rc" -eq 0 ]] || die "$builder failed for $target (exit $rc)"
@@ -194,7 +249,7 @@ stage_target() {
         *.exe) ;;
         *) chmod +x "$dest" ;;
     esac
-    stage_assets "$dir"
+    stage_assets "$dir" "$target" "$filename"
     archive_target "$target"
     echo "==> staged $dest"
 }
@@ -354,19 +409,13 @@ build_windows_arm64() {
 
 build_windows_mobile_arm() {
     local dest="$1"
-    local triple="${WINDOWS_MOBILE_TRIPLE:-armv7-w64-mingw32}"
-    local cxx="${WINDOWS_MOBILE_CXX:-${CXX:-${triple}-g++}}"
-    local cc="${WINDOWS_MOBILE_CC:-${CC:-${triple}-gcc}}"
-    local windres="${WINDOWS_MOBILE_WINDRES:-${WINDRES:-${triple}-windres}}"
+    local ce_work="${WINDOWS_MOBILE_CE_WORK_DIR:-/tmp/opencode/carcalc-ce}"
+    local ce_build="${WINDOWS_MOBILE_CE_BUILD_DIR:-/tmp/opencode/carcalc-ce-build}"
 
-    require_tools "$cxx" "$cc" "$windres" cmake || return $?
-    CXX="$cxx" CC="$cc" WINDRES="$windres" \
-    CARCALC_DEPS="$BUILD_ROOT/windows-mobile-arm-deps" \
-    WINDOWS_TRIPLE="$triple" \
-    WINDOWS_PROCESSOR=ARM \
-    WINDOWS_WINNT=0x0500 \
-    WINDOWS_SUBSYSTEM_MAJOR=4 WINDOWS_SUBSYSTEM_MINOR=20 \
-    OUT="$dest" ./compile_windows.sh
+    require_tools cmake python3 curl tar ar sha256sum || return $?
+    CE_WORK_DIR="$ce_work" \
+    CE_BUILD_DIR="$ce_build" \
+    OUT="$dest" ./compile_windows_ce.sh
 }
 
 build_macos_x64_legacy() {
@@ -458,13 +507,13 @@ mkdir -p "$RELEASE_DIR" "$BUILD_ROOT"
 # Every target is always attempted, even if an earlier toolchain is missing.
 stage_target linux-x86 CarCalc build_linux_x86
 stage_target linux-x64 CarCalc build_linux_x64
-stage_target windows-x64 CarCalc.exe build_windows_x64
-stage_target windows-x86-legacy CarCalc-legacy.exe build_windows_x86_legacy
+stage_target windows-x64 CarCalc-x64.exe build_windows_x64
+stage_target windows-x86-legacy CarCalc-x86.exe build_windows_x86_legacy
 stage_target windows-x64-legacy CarCalc-x64-legacy.exe build_windows_x64_legacy
 stage_target macos-x64-legacy CarCalc build_macos_x64_legacy
 stage_target linux-arm CarCalc build_linux_arm
-stage_target windows-arm64 CarCalc.exe build_windows_arm64
-stage_target windows-mobile-arm CarCalc-mobile.exe build_windows_mobile_arm
+stage_target windows-arm64 CarCalc-arm64.exe build_windows_arm64
+stage_target windows-mobile-arm CarCalc-mobile-arm920.exe build_windows_mobile_arm
 
 echo
 if [[ "${#SKIPPED[@]}" -gt 0 ]]; then

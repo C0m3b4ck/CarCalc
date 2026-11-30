@@ -1,7 +1,15 @@
 #!/usr/bin/env bash
 # AddressSanitizer build that keeps the normal binary name ./prog.
 set -euo pipefail
-cd "$(dirname "$0")"
+# Resolve symlinks before cd: a launcher in /bin would otherwise make all
+# relative source/dependency paths below point at /bin instead of the repo.
+CARCALC_SCRIPT_SOURCE="${BASH_SOURCE[0]}"
+while [[ -L "$CARCALC_SCRIPT_SOURCE" ]]; do
+    CARCALC_SCRIPT_DIR="$(cd -P "$(dirname "$CARCALC_SCRIPT_SOURCE")" && pwd)"
+    CARCALC_SCRIPT_SOURCE="$(readlink "$CARCALC_SCRIPT_SOURCE")"
+    [[ "$CARCALC_SCRIPT_SOURCE" = /* ]] || CARCALC_SCRIPT_SOURCE="$CARCALC_SCRIPT_DIR/$CARCALC_SCRIPT_SOURCE"
+done
+cd "$(cd -P "$(dirname "$CARCALC_SCRIPT_SOURCE")" && pwd)"
 source ./build_env.sh
 
 build_env_ensure_deps

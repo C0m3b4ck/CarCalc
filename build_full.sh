@@ -55,6 +55,23 @@ EXTRA_LDFLAGS=()
 if [[ -n "${CARCALC_EXTRA_LDFLAGS:-}" ]]; then
     read -r -a EXTRA_LDFLAGS <<<"$CARCALC_EXTRA_LDFLAGS"
 fi
+
+# government_prices.cpp uses WinHttp, which MinGW must link explicitly.
+# Add -lwinhttp for native Windows builds and Windows cross builds.
+WINDOWS_LIBS=()
+case "${OSTYPE:-$(uname -s 2>/dev/null || true)}" in
+    msys*|mingw*|cygwin*|MINGW*|MSYS*|CYGWIN*|Windows*|windows*)
+        WINDOWS_LIBS+=(-lwinhttp)
+        ;;
+esac
+if [[ "${#WINDOWS_LIBS[@]}" -eq 0 ]]; then
+    case "$CXX ${CARCALC_CMAKE_TOOLCHAIN_FILE:-}" in
+        *mingw*|*MINGW*|*windows*|*Windows*)
+            WINDOWS_LIBS+=(-lwinhttp)
+            ;;
+    esac
+fi
+
 CMAKE_FLAG_ARGS=()
 [[ "${#EXTRA_CFLAGS[@]}" -eq 0 ]] || CMAKE_FLAG_ARGS+=("-DCMAKE_C_FLAGS=${EXTRA_CFLAGS[*]}")
 [[ "${#EXTRA_CXXFLAGS[@]}" -eq 0 ]] || CMAKE_FLAG_ARGS+=("-DCMAKE_CXX_FLAGS=${EXTRA_CXXFLAGS[*]}")
@@ -136,7 +153,7 @@ echo "==> Linking $OUT"
     -I"$SQLITE_SRC" "${FLTK_CXXFLAGS[@]}" "${CURL_CFLAGS[@]}" \
     "${SOURCES[@]}" \
     -L"$BUILD_DIR/sqlite" "${EXTRA_LDFLAGS[@]}" -lsqlite3 \
-    "${FLTK_LDFLAGS[@]}" "${CURL_LIBS[@]}" \
+    "${FLTK_LDFLAGS[@]}" "${CURL_LIBS[@]}" "${WINDOWS_LIBS[@]}" \
     -o "$OUT"
 
 echo "Done: $OUT"

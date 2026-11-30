@@ -1,17 +1,21 @@
 #!/usr/bin/env python3
-"""Build CarCalc CAB packages without external CAB tools.
+"""Build architecture-labelled CarCalc CAB packages without external tools.
 
-Two modes are supported:
+Modes:
 
-  mobile  Windows Mobile/CE install CAB with an MSCE control file. The CAB
-          installs the ARM executable, databases, translations and licenses
-          under \\Program Files\\CarCalc and adds a Start Menu shortcut.
-  arm64   Plain CAB archive of the Windows ARM64 release directory, for
-          people who prefer a single-file download. Windows desktop ARM64
-          does not use Windows Mobile CAB installation semantics.
+  installer  Windows CE/Mobile install CAB with an MSCE control file. The CAB
+             installs the ARM920T executable, databases, translations and
+             licenses under \\Program Files\\CarCalc and adds a Start Menu
+             shortcut. Use with the windows-mobile-arm release directory.
+  archive    Plain CAB archive of a desktop Windows release directory, for
+             people who prefer a single-file download. Desktop Windows does
+             not use Windows CE CAB installation semantics.
+  mobile     Alias for installer (kept for older scripts).
+  arm64      Alias for archive (kept for older scripts).
 
+Every package contains ARCHITECTURE.txt naming the target, CPU and executable.
 The implementation writes an uncompressed Microsoft Cabinet (NONE) and, for
-the mobile mode, the classic CabWiz .000 installation description. No Wine,
+installer mode, the classic CabWiz .000 installation description. No Wine,
 lcab or CabWiz is needed.
 """
 
@@ -361,7 +365,7 @@ def collect_files(source: Path) -> list[Path]:
     return files
 
 
-def build_mobile(source: Path, output: Path) -> None:
+def build_installer(source: Path, output: Path, arch: str, exe_name: str) -> None:
     strings = StringDictionary()
     directories = DirectoryList(strings)
     files = FileList(directories)
@@ -380,16 +384,16 @@ def build_mobile(source: Path, output: Path) -> None:
     for file_no, install_path in enumerate(install_paths, start=1):
         files.add(expand_path(install_path), file_no)
 
-    executable = next((p for p in install_paths if p.endswith("\\CarCalc-mobile.exe")), None)
+    executable = next((p for p in install_paths if p.endswith("\\" + exe_name)), None)
     if executable is None:
-        raise ValueError("CarCalc-mobile.exe is missing from the source directory")
+        raise ValueError(f"{exe_name} is missing from the source directory")
     links.add(expand_path(executable), expand_path("$(START_PROGRAMS)\\CarCalc"))
 
     control = build_msce(
-        app_name="CarCalc",
+        app_name=f"CarCalc {exe_name.rsplit('.', 1)[0]}",
         provider="C0m3b4ck",
         unsupported="",
-        arch="strongarm",
+        arch=arch,
         files=files,
         strings=strings,
         directories=directories,
@@ -406,7 +410,7 @@ def build_mobile(source: Path, output: Path) -> None:
     write_cab(output, entries)
 
 
-def build_arm64(source: Path, output: Path) -> None:
+def build_archive(source: Path, output: Path) -> None:
     entries = []
     for path in collect_files(source):
         relative = path.relative_to(source).as_posix().replace("/", "\\")
@@ -416,9 +420,14 @@ def build_arm64(source: Path, output: Path) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--mode", choices=("mobile", "arm64"), required=True)
+    parser.add_argument("--mode", choices=("installer", "archive", "mobile", "arm64"),
+                        required=True)
     parser.add_argument("--source", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument("--arch", default="arm920",
+                        help="MSCE processor ID for installer mode (default: arm920)")
+    parser.add_argument("--exe", default="CarCalc-mobile-arm920.exe",
+                        help="installer-mode executable name (default: CarCalc-mobile-arm920.exe)")
     args = parser.parse_args()
 
     if not args.source.is_dir():
@@ -426,10 +435,10 @@ def main() -> int:
         return 1
 
     try:
-        if args.mode == "mobile":
-            build_mobile(args.source, args.output)
+        if args.mode in ("installer", "mobile"):
+            build_installer(args.source, args.output, args.arch, args.exe)
         else:
-            build_arm64(args.source, args.output)
+            build_archive(args.source, args.output)
     except (OSError, ValueError, AssertionError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
