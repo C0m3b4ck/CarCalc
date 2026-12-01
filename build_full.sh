@@ -72,6 +72,18 @@ if [[ "${#WINDOWS_LIBS[@]}" -eq 0 ]]; then
     esac
 fi
 
+# Statically link the GCC runtime so the executable does not depend on
+# libgcc_s/libstdc++ being installed. These two flags work for native Linux
+# builds and for MinGW Windows builds; Apple's clang does not support them.
+STATIC_RUNTIME_LIBS=()
+case "$CXX" in
+    *darwin*|*apple*)
+        ;;
+    *)
+        STATIC_RUNTIME_LIBS=(-static-libgcc -static-libstdc++)
+        ;;
+esac
+
 CMAKE_FLAG_ARGS=()
 [[ "${#EXTRA_CFLAGS[@]}" -eq 0 ]] || CMAKE_FLAG_ARGS+=("-DCMAKE_C_FLAGS=${EXTRA_CFLAGS[*]}")
 [[ "${#EXTRA_CXXFLAGS[@]}" -eq 0 ]] || CMAKE_FLAG_ARGS+=("-DCMAKE_CXX_FLAGS=${EXTRA_CXXFLAGS[*]}")
@@ -154,6 +166,7 @@ echo "==> Linking $OUT"
     "${SOURCES[@]}" \
     -L"$BUILD_DIR/sqlite" "${EXTRA_LDFLAGS[@]}" -lsqlite3 \
     "${FLTK_LDFLAGS[@]}" "${CURL_LIBS[@]}" "${WINDOWS_LIBS[@]}" \
+    "${STATIC_RUNTIME_LIBS[@]}" \
     -o "$OUT"
 
 echo "Done: $OUT"

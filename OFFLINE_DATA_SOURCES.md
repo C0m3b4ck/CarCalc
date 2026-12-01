@@ -55,7 +55,7 @@ conversion and its assumptions — CarCalc only shows values present in the DB.
 
 - Download once while online; after that all lookups are local SQLite queries.
 - Keep the `cars` table column names identical to `cars_en.db` so the existing
-  `sql_layer.cpp` and `ui_v2_helpers.cpp` queries keep working.
+  `sql_layer.cpp` queries keep working.
 - When adding a new language, add `translations/<name>.trs` with `database=` set
   to the new file; the language dropdown picks it up automatically.
 - Never invent urban/exurban figures: none of these sources provides the exact

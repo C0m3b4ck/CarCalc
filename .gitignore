@@ -39,11 +39,3 @@ llvm-mingw/
 
 # Local, ignored release automation: builds, notes and published assets.
 000_DO_NOT_COMMIT/
-
-# Generated v2 build outputs and runtime data copies
-ui_v2/CarCalc_v2
-ui_v2/CarCalc_v2.exe
-ui_v2/cars.db
-ui_v2/cars_en.db
-ui_v2/cars_pl.db
-ui_v2/translations/

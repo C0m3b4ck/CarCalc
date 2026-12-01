@@ -1,7 +1,7 @@
 # Database quality audit
 
-Audited `cars.db`, `cars_en.db`, `cars_pl.db` (and their `ui_v2/` copies) with a
-small C++ program using the SQLite C API. No Python is involved.
+Audited `cars.db`, `cars_en.db`, `cars_pl.db` with a small C++ program using the
+SQLite C API. No Python is involved.
 
 ## Result
 
@@ -28,8 +28,8 @@ all three databases before this audit. The remaining French `â` characters
   134 are electric vehicles (`ELECTRIC` in `cars.db`/`cars_en.db`,
   `ELEKTRYCZNY` in `cars_pl.db`) — there is no fuel consumption to report.
 - A further 64 rows have only one usable bound (mostly plug-in hybrids and a
-  few trims). The v2 helper `ui_v2_helpers.cpp` uses the positive bound and
-  returns `N/A` only when neither bound is usable.
+  few trims). The UI uses the positive bound and returns `N/A` only when
+  neither bound is usable.
 - `co2_mixte_*` is NULL/zero on the same rows, consistent with the missing fuel
   figures.
 - 622 distinct `description_commerciale` + `energie` pairs for 3604 rows are
@@ -37,10 +37,10 @@ all three databases before this audit. The remaining French `â` characters
 
 ## What the app does about it
 
-- `ui_v2_fuel_usage_text()` reads only real `conso_mixte_min/max` values and
-  returns `N/A` when absent. It never invents urban/exurban numbers — the DB
-  has no urban/exurban columns.
-- `ui_v2_energy_text()` shows the exact DB `energie` value, so hybrids are not
+- Fuel usage reads only real `conso_mixte_min/max` values and returns `N/A`
+  when absent. It never invents urban/exurban numbers — the DB has no
+  urban/exurban columns.
+- The energy field shows the exact DB `energie` value, so hybrids are not
   guessed from model names (e.g. Honda Civic rows 1268/2247/3040 are
   `PETROL HYBRID (NON-PLUG-IN)`, with 65 kW as motor power, not a pure EV).
 - The dormant government-price module is unrelated to these data gaps and is
