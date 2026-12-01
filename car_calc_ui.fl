@@ -309,124 +309,72 @@ Function {make_window()} {open
         xywh {170 130 190 0} labelsize 18
         class Fl_Output
       }
-      Fl_Text_Display {} {
-        label {Model name:}
-        xywh {13 155 106 0} labelsize 17 align 5
-        class Fl_Output
-      }
-      Fl_Text_Display {} {
-        label {Engine:}
-        xywh {8 180 62 0} labelsize 17 align 5
-        class Fl_Output
-      }
-      Fl_Text_Display {} {
-        label {Gearbox:}
-        xywh {10 205 75 0} labelsize 17 align 5
-        class Fl_Output
-      }
-      Fl_Text_Display {} {
-        label {Class:}
-        xywh {10 230 50 0} labelsize 17 align 5
-        class Fl_Output
-      }
       Fl_Text_Display lbl_modelname_calculate {
-        xywh {120 135 365 20}
+        label {Model name:}
+        xywh {120 135 365 20} labelsize 17 align 4
         class Fl_Output
       }
       Fl_Text_Display lbl_engine_calculate {
-        xywh {70 160 415 20}
+        label {Engine:}
+        xywh {70 160 415 20} labelsize 17 align 4
         class Fl_Output
       }
       Fl_Text_Display lbl_gearbox_calculate {
-        xywh {85 185 400 20}
+        label {Gearbox:}
+        xywh {85 185 400 20} labelsize 17 align 4
         class Fl_Output
       }
       Fl_Text_Display lbl_class_calculate {
-        xywh {60 210 90 20}
+        label {Class:}
+        xywh {60 210 90 20} labelsize 17 align 4
         class Fl_Output
       }
       Fl_Choice cbo_units_calculate {
         label {Units: }
         xywh {60 110 100 20} down_box BORDER_BOX labelsize 16
       } {}
-      Fl_Text_Display {} {
-        label {Gov. price:}
-        xywh {345 43 65 0} labelsize 13 align 517
-        class Fl_Output
-      }
       Fl_Output lbl_fuel_price_calculate {
-        xywh {414 23 70 20}
-      }
-      Fl_Text_Display {} {
-        label {Fuel type:}
-        xywh {325 230 85 0} labelsize 16 align 5
-        class Fl_Output
+        label {Gov. price:}
+        xywh {414 23 70 20} labelsize 13 align 4
       }
       Fl_Text_Display lbl_fueltype_calculate {
-        xywh {400 210 85 20}
-        class Fl_Output
-      }
-      Fl_Text_Display {} {
-        label {Urban:}
-        xywh {20 285 75 0} align 5
+        label {Fuel type:}
+        xywh {400 210 85 20} labelsize 16 align 4
         class Fl_Output
       }
       Fl_Text_Display lbl_urban_calculate {
-        xywh {70 265 101 20}
-        class Fl_Output
-      }
-      Fl_Text_Display {} {
-        label {Exurban:}
-        xywh {180 285 90 0} align 5
+        label {Urban:}
+        xywh {70 265 101 20} align 4
         class Fl_Output
       }
       Fl_Text_Display lbl_exurban_calculate {
-        xywh {240 265 90 20}
-        class Fl_Output
-      }
-      Fl_Text_Display {} {
-        label {Mixed:}
-        xywh {344 285 81 0} align 5
+        label {Exurban:}
+        xywh {240 265 90 20} align 4
         class Fl_Output
       }
       Fl_Text_Display lbl_mixed_calculate {
-        xywh {390 265 100 20}
-        class Fl_Output
-      }
-      Fl_Text_Display {} {
-        label {Price:}
-        xywh {185 307 55 0} align 5
+        label {Mixed:}
+        xywh {390 265 100 20} align 4
         class Fl_Output
       }
       Fl_Text_Display lbl_average_price_calculate {
-        xywh {225 290 105 20}
-        class Fl_Output
-      }
-      Fl_Text_Display {} {
-        label {Units:}
-        xywh {350 310 71 0} labelsize 15 align 5
+        label {Price:}
+        xywh {225 290 105 20} align 4
         class Fl_Output
       }
       Fl_Text_Display lbl_units_calculate {
-        xywh {394 290 96 20}
-        class Fl_Output
-      }
-      Fl_Text_Display {} {
-        label {Trip distance:}
-        xywh {289 265 110 0} align 5
+        label {Units:}
+        xywh {394 290 96 20} labelsize 15 align 4
         class Fl_Output
       }
       Fl_Text_Display lbl_distance_calculate {
-        xywh {390 245 100 20}
-        class Fl_Output
-      }
-      Fl_Text_Display {} {
-        label {Co2 emission:}
-        xywh {10 310 81 0} labelsize 13 align 5
+        label {Trip distance:}
+        xywh {390 245 100 20} align 4
         class Fl_Output
       }
       Fl_Text_Display lbl_co2emission_calculate {
-        xywh {95 290 75 20}
+        label {Co2 emission:}
+        xywh {95 290 75 20} labelsize 13 align 4
         class Fl_Output
       }
       Fl_Text_Display {} {
@@ -435,30 +383,18 @@ Function {make_window()} {open
         class Fl_Output
       }
       Fl_Text_Display lbl_urban_price_calculate {
-        xywh {85 315 85 20}
-        class Fl_Output
-      }
-      Fl_Text_Display {} {
-        label {Exurban price:}
-        xywh {171 335 100 0} labelsize 12 align 5
+        label {Urban price:}
+        xywh {85 315 85 20} labelsize 13 align 4
         class Fl_Output
       }
       Fl_Text_Display lbl_exurban_price_calculate {
-        xywh {260 315 70 20}
-        class Fl_Output
-      }
-      Fl_Text_Display {} {
-        label {Mixed price:}
-        xywh {334 335 76 0} labelsize 13 align 5
+        label {Exurban price:}
+        xywh {260 315 70 20} labelsize 12 align 4
         class Fl_Output
       }
       Fl_Text_Display lbl_mixed_price_calculate {
-        xywh {414 315 76 20}
-        class Fl_Output
-      }
-      Fl_Text_Display {} {
-        label {Urban price:}
-        xywh {11 335 74 0} labelsize 13 align 5
+        label {Mixed price:}
+        xywh {414 315 76 20} labelsize 13 align 4
         class Fl_Output
       }
     }
@@ -518,13 +454,9 @@ Function {make_window()} {open
         xywh {160 50 170 0} labelsize 21 align 513
         class Fl_Output
       }
-      Fl_Text_Display {} {
-        label {Selected file:}
-        xywh {60 105 110 0} labelsize 19 align 513
-        class Fl_Output
-      }
       Fl_Output lbl_selected_db {
-        xywh {180 102 250 28}
+        label {Selected file:}
+        xywh {180 102 250 28} labelsize 19 align 4
       }
       Fl_Button {} {
         label {Choose destination and download}
@@ -1621,18 +1553,18 @@ Function {calculate()} {open
   // get calculated data (converted back to strings)
   std::vector<std::string> calculated_values = business_return_calculate();
   // show them in GUI
-  // clear first so that no overlapping text is visible
+  // clear the value first so stale text is not visible; the box label stays
   std::string tmp = "";
-  lbl_urban_calculate->copy_label(tmp.c_str());
-  lbl_exurban_calculate->copy_label(tmp.c_str());
-  lbl_mixed_calculate->copy_label(tmp.c_str());
-  lbl_co2emission_calculate->copy_label(tmp.c_str());
-  lbl_average_price_calculate->copy_label(tmp.c_str());
-  lbl_urban_price_calculate->copy_label(tmp.c_str());
-  lbl_exurban_price_calculate->copy_label(tmp.c_str());
-  lbl_mixed_price_calculate->copy_label(tmp.c_str());
-  lbl_distance_calculate->copy_label(tmp.c_str());
-  lbl_fuel_price_calculate->copy_label(tmp.c_str());
+  lbl_urban_calculate->value(tmp.c_str());
+  lbl_exurban_calculate->value(tmp.c_str());
+  lbl_mixed_calculate->value(tmp.c_str());
+  lbl_co2emission_calculate->value(tmp.c_str());
+  lbl_average_price_calculate->value(tmp.c_str());
+  lbl_urban_price_calculate->value(tmp.c_str());
+  lbl_exurban_price_calculate->value(tmp.c_str());
+  lbl_mixed_price_calculate->value(tmp.c_str());
+  lbl_distance_calculate->value(tmp.c_str());
+  lbl_fuel_price_calculate->value(tmp.c_str());
   //printf("label ptr: %p, parent: %p, window shown: %d\\n", (void*)lbl_urban_calculate, (void*)lbl_urban_calculate->parent(), lbl_urban_calculate->window() ? lbl_urban_calculate->window()->shown() : -1);
   // redraw them
     lbl_urban_calculate->redraw();
@@ -1938,13 +1870,13 @@ Function {fill_from_dto_calculate()} {
   code {// get DTO info
   std::vector<std::string> car_info_vec = business_return_info();
   // set output lbls to received info
-  // clear first so that no overlapping text is visible
+  // clear the value first so stale text is not visible; the box label stays
   std::string tmp = "";
-  lbl_modelname_calculate->copy_label(tmp.c_str());
-  lbl_engine_calculate->copy_label(tmp.c_str());
-  lbl_gearbox_calculate->copy_label(tmp.c_str());
-  lbl_class_calculate->copy_label(tmp.c_str());
-  lbl_fueltype_calculate->copy_label(tmp.c_str());
+  lbl_modelname_calculate->value(tmp.c_str());
+  lbl_engine_calculate->value(tmp.c_str());
+  lbl_gearbox_calculate->value(tmp.c_str());
+  lbl_class_calculate->value(tmp.c_str());
+  lbl_fueltype_calculate->value(tmp.c_str());
   txt_urban_usage->value(tmp.c_str());
   txt_exurban_usage->value(tmp.c_str());
   txt_mixed_usage->value(tmp.c_str());

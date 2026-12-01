@@ -350,145 +350,69 @@ Fl_Double_Window* make_window() {
         o->align(Fl_Align(FL_ALIGN_TOP));
         o->when(FL_WHEN_RELEASE);
       } // Fl_Output* o
-      { Fl_Output* o = new Fl_Output(13, 155, 106, 0, "Model name:");
-        o->box(FL_DOWN_FRAME);
-        o->color(FL_BACKGROUND2_COLOR);
-        o->selection_color(FL_SELECTION_COLOR);
-        o->labeltype(FL_NORMAL_LABEL);
-        o->labelfont(0);
-        o->labelsize(17);
-        o->labelcolor(FL_FOREGROUND_COLOR);
-        o->align(Fl_Align(FL_ALIGN_TOP_LEFT));
-        o->when(FL_WHEN_RELEASE);
-      } // Fl_Output* o
-      { Fl_Output* o = new Fl_Output(8, 180, 62, 0, "Engine:");
-        o->box(FL_DOWN_FRAME);
-        o->color(FL_BACKGROUND2_COLOR);
-        o->selection_color(FL_SELECTION_COLOR);
-        o->labeltype(FL_NORMAL_LABEL);
-        o->labelfont(0);
-        o->labelsize(17);
-        o->labelcolor(FL_FOREGROUND_COLOR);
-        o->align(Fl_Align(FL_ALIGN_TOP_LEFT));
-        o->when(FL_WHEN_RELEASE);
-      } // Fl_Output* o
-      { Fl_Output* o = new Fl_Output(10, 205, 75, 0, "Gearbox:");
-        o->box(FL_DOWN_FRAME);
-        o->color(FL_BACKGROUND2_COLOR);
-        o->selection_color(FL_SELECTION_COLOR);
-        o->labeltype(FL_NORMAL_LABEL);
-        o->labelfont(0);
-        o->labelsize(17);
-        o->labelcolor(FL_FOREGROUND_COLOR);
-        o->align(Fl_Align(FL_ALIGN_TOP_LEFT));
-        o->when(FL_WHEN_RELEASE);
-      } // Fl_Output* o
-      { Fl_Output* o = new Fl_Output(10, 230, 50, 0, "Class:");
-        o->box(FL_DOWN_FRAME);
-        o->color(FL_BACKGROUND2_COLOR);
-        o->selection_color(FL_SELECTION_COLOR);
-        o->labeltype(FL_NORMAL_LABEL);
-        o->labelfont(0);
-        o->labelsize(17);
-        o->labelcolor(FL_FOREGROUND_COLOR);
-        o->align(Fl_Align(FL_ALIGN_TOP_LEFT));
-        o->when(FL_WHEN_RELEASE);
-      } // Fl_Output* o
-      { lbl_modelname_calculate = new Fl_Output(120, 135, 365, 20);
+      { lbl_modelname_calculate = new Fl_Output(120, 135, 365, 20, "Model name:");
         lbl_modelname_calculate->box(FL_DOWN_FRAME);
         lbl_modelname_calculate->color(FL_BACKGROUND2_COLOR);
         lbl_modelname_calculate->selection_color(FL_SELECTION_COLOR);
         lbl_modelname_calculate->labeltype(FL_NORMAL_LABEL);
         lbl_modelname_calculate->labelfont(0);
-        lbl_modelname_calculate->labelsize(14);
+        lbl_modelname_calculate->labelsize(17);
         lbl_modelname_calculate->labelcolor(FL_FOREGROUND_COLOR);
-        lbl_modelname_calculate->align(Fl_Align(FL_ALIGN_TOP));
+        lbl_modelname_calculate->align(Fl_Align(FL_ALIGN_LEFT));
         lbl_modelname_calculate->when(FL_WHEN_RELEASE);
       } // Fl_Output* lbl_modelname_calculate
-      { lbl_engine_calculate = new Fl_Output(70, 160, 415, 20);
+      { lbl_engine_calculate = new Fl_Output(70, 160, 415, 20, "Engine:");
         lbl_engine_calculate->box(FL_DOWN_FRAME);
         lbl_engine_calculate->color(FL_BACKGROUND2_COLOR);
         lbl_engine_calculate->selection_color(FL_SELECTION_COLOR);
         lbl_engine_calculate->labeltype(FL_NORMAL_LABEL);
         lbl_engine_calculate->labelfont(0);
-        lbl_engine_calculate->labelsize(14);
+        lbl_engine_calculate->labelsize(17);
         lbl_engine_calculate->labelcolor(FL_FOREGROUND_COLOR);
-        lbl_engine_calculate->align(Fl_Align(FL_ALIGN_TOP));
+        lbl_engine_calculate->align(Fl_Align(FL_ALIGN_LEFT));
         lbl_engine_calculate->when(FL_WHEN_RELEASE);
       } // Fl_Output* lbl_engine_calculate
-      { lbl_gearbox_calculate = new Fl_Output(85, 185, 400, 20);
+      { lbl_gearbox_calculate = new Fl_Output(85, 185, 400, 20, "Gearbox:");
         lbl_gearbox_calculate->box(FL_DOWN_FRAME);
         lbl_gearbox_calculate->color(FL_BACKGROUND2_COLOR);
         lbl_gearbox_calculate->selection_color(FL_SELECTION_COLOR);
         lbl_gearbox_calculate->labeltype(FL_NORMAL_LABEL);
         lbl_gearbox_calculate->labelfont(0);
-        lbl_gearbox_calculate->labelsize(14);
+        lbl_gearbox_calculate->labelsize(17);
         lbl_gearbox_calculate->labelcolor(FL_FOREGROUND_COLOR);
-        lbl_gearbox_calculate->align(Fl_Align(FL_ALIGN_TOP));
+        lbl_gearbox_calculate->align(Fl_Align(FL_ALIGN_LEFT));
         lbl_gearbox_calculate->when(FL_WHEN_RELEASE);
       } // Fl_Output* lbl_gearbox_calculate
-      { lbl_class_calculate = new Fl_Output(60, 210, 90, 20);
+      { lbl_class_calculate = new Fl_Output(60, 210, 90, 20, "Class:");
         lbl_class_calculate->box(FL_DOWN_FRAME);
         lbl_class_calculate->color(FL_BACKGROUND2_COLOR);
         lbl_class_calculate->selection_color(FL_SELECTION_COLOR);
         lbl_class_calculate->labeltype(FL_NORMAL_LABEL);
         lbl_class_calculate->labelfont(0);
-        lbl_class_calculate->labelsize(14);
+        lbl_class_calculate->labelsize(17);
         lbl_class_calculate->labelcolor(FL_FOREGROUND_COLOR);
-        lbl_class_calculate->align(Fl_Align(FL_ALIGN_TOP));
+        lbl_class_calculate->align(Fl_Align(FL_ALIGN_LEFT));
         lbl_class_calculate->when(FL_WHEN_RELEASE);
       } // Fl_Output* lbl_class_calculate
       { cbo_units_calculate = new Fl_Choice(60, 110, 100, 20, "Units: ");
         cbo_units_calculate->down_box(FL_BORDER_BOX);
         cbo_units_calculate->labelsize(16);
       } // Fl_Choice* cbo_units_calculate
-      { Fl_Output* o = new Fl_Output(345, 43, 65, 0, "Gov. price:");
-        o->box(FL_DOWN_FRAME);
-        o->color(FL_BACKGROUND2_COLOR);
-        o->selection_color(FL_SELECTION_COLOR);
-        o->labeltype(FL_NORMAL_LABEL);
-        o->labelfont(0);
-        o->labelsize(13);
-        o->labelcolor(FL_FOREGROUND_COLOR);
-        o->align(Fl_Align(517));
-        o->when(FL_WHEN_RELEASE);
-      } // Fl_Output* o
-      { lbl_fuel_price_calculate = new Fl_Output(414, 23, 70, 20);
+      { lbl_fuel_price_calculate = new Fl_Output(414, 23, 70, 20, "Gov. price:");
+        lbl_fuel_price_calculate->labelsize(13);
       } // Fl_Output* lbl_fuel_price_calculate
-      { Fl_Output* o = new Fl_Output(325, 230, 85, 0, "Fuel type:");
-        o->box(FL_DOWN_FRAME);
-        o->color(FL_BACKGROUND2_COLOR);
-        o->selection_color(FL_SELECTION_COLOR);
-        o->labeltype(FL_NORMAL_LABEL);
-        o->labelfont(0);
-        o->labelsize(16);
-        o->labelcolor(FL_FOREGROUND_COLOR);
-        o->align(Fl_Align(FL_ALIGN_TOP_LEFT));
-        o->when(FL_WHEN_RELEASE);
-      } // Fl_Output* o
-      { lbl_fueltype_calculate = new Fl_Output(400, 210, 85, 20);
+      { lbl_fueltype_calculate = new Fl_Output(400, 210, 85, 20, "Fuel type:");
         lbl_fueltype_calculate->box(FL_DOWN_FRAME);
         lbl_fueltype_calculate->color(FL_BACKGROUND2_COLOR);
         lbl_fueltype_calculate->selection_color(FL_SELECTION_COLOR);
         lbl_fueltype_calculate->labeltype(FL_NORMAL_LABEL);
         lbl_fueltype_calculate->labelfont(0);
-        lbl_fueltype_calculate->labelsize(14);
+        lbl_fueltype_calculate->labelsize(16);
         lbl_fueltype_calculate->labelcolor(FL_FOREGROUND_COLOR);
-        lbl_fueltype_calculate->align(Fl_Align(FL_ALIGN_TOP));
+        lbl_fueltype_calculate->align(Fl_Align(FL_ALIGN_LEFT));
         lbl_fueltype_calculate->when(FL_WHEN_RELEASE);
       } // Fl_Output* lbl_fueltype_calculate
-      { Fl_Output* o = new Fl_Output(20, 285, 75, 0, "Urban:");
-        o->box(FL_DOWN_FRAME);
-        o->color(FL_BACKGROUND2_COLOR);
-        o->selection_color(FL_SELECTION_COLOR);
-        o->labeltype(FL_NORMAL_LABEL);
-        o->labelfont(0);
-        o->labelsize(14);
-        o->labelcolor(FL_FOREGROUND_COLOR);
-        o->align(Fl_Align(FL_ALIGN_TOP_LEFT));
-        o->when(FL_WHEN_RELEASE);
-      } // Fl_Output* o
-      { lbl_urban_calculate = new Fl_Output(70, 265, 101, 20);
+      { lbl_urban_calculate = new Fl_Output(70, 265, 101, 20, "Urban:");
         lbl_urban_calculate->box(FL_DOWN_FRAME);
         lbl_urban_calculate->color(FL_BACKGROUND2_COLOR);
         lbl_urban_calculate->selection_color(FL_SELECTION_COLOR);
@@ -496,21 +420,10 @@ Fl_Double_Window* make_window() {
         lbl_urban_calculate->labelfont(0);
         lbl_urban_calculate->labelsize(14);
         lbl_urban_calculate->labelcolor(FL_FOREGROUND_COLOR);
-        lbl_urban_calculate->align(Fl_Align(FL_ALIGN_TOP));
+        lbl_urban_calculate->align(Fl_Align(FL_ALIGN_LEFT));
         lbl_urban_calculate->when(FL_WHEN_RELEASE);
       } // Fl_Output* lbl_urban_calculate
-      { Fl_Output* o = new Fl_Output(180, 285, 90, 0, "Exurban:");
-        o->box(FL_DOWN_FRAME);
-        o->color(FL_BACKGROUND2_COLOR);
-        o->selection_color(FL_SELECTION_COLOR);
-        o->labeltype(FL_NORMAL_LABEL);
-        o->labelfont(0);
-        o->labelsize(14);
-        o->labelcolor(FL_FOREGROUND_COLOR);
-        o->align(Fl_Align(FL_ALIGN_TOP_LEFT));
-        o->when(FL_WHEN_RELEASE);
-      } // Fl_Output* o
-      { lbl_exurban_calculate = new Fl_Output(240, 265, 90, 20);
+      { lbl_exurban_calculate = new Fl_Output(240, 265, 90, 20, "Exurban:");
         lbl_exurban_calculate->box(FL_DOWN_FRAME);
         lbl_exurban_calculate->color(FL_BACKGROUND2_COLOR);
         lbl_exurban_calculate->selection_color(FL_SELECTION_COLOR);
@@ -518,21 +431,10 @@ Fl_Double_Window* make_window() {
         lbl_exurban_calculate->labelfont(0);
         lbl_exurban_calculate->labelsize(14);
         lbl_exurban_calculate->labelcolor(FL_FOREGROUND_COLOR);
-        lbl_exurban_calculate->align(Fl_Align(FL_ALIGN_TOP));
+        lbl_exurban_calculate->align(Fl_Align(FL_ALIGN_LEFT));
         lbl_exurban_calculate->when(FL_WHEN_RELEASE);
       } // Fl_Output* lbl_exurban_calculate
-      { Fl_Output* o = new Fl_Output(344, 285, 81, 0, "Mixed:");
-        o->box(FL_DOWN_FRAME);
-        o->color(FL_BACKGROUND2_COLOR);
-        o->selection_color(FL_SELECTION_COLOR);
-        o->labeltype(FL_NORMAL_LABEL);
-        o->labelfont(0);
-        o->labelsize(14);
-        o->labelcolor(FL_FOREGROUND_COLOR);
-        o->align(Fl_Align(FL_ALIGN_TOP_LEFT));
-        o->when(FL_WHEN_RELEASE);
-      } // Fl_Output* o
-      { lbl_mixed_calculate = new Fl_Output(390, 265, 100, 20);
+      { lbl_mixed_calculate = new Fl_Output(390, 265, 100, 20, "Mixed:");
         lbl_mixed_calculate->box(FL_DOWN_FRAME);
         lbl_mixed_calculate->color(FL_BACKGROUND2_COLOR);
         lbl_mixed_calculate->selection_color(FL_SELECTION_COLOR);
@@ -540,21 +442,10 @@ Fl_Double_Window* make_window() {
         lbl_mixed_calculate->labelfont(0);
         lbl_mixed_calculate->labelsize(14);
         lbl_mixed_calculate->labelcolor(FL_FOREGROUND_COLOR);
-        lbl_mixed_calculate->align(Fl_Align(FL_ALIGN_TOP));
+        lbl_mixed_calculate->align(Fl_Align(FL_ALIGN_LEFT));
         lbl_mixed_calculate->when(FL_WHEN_RELEASE);
       } // Fl_Output* lbl_mixed_calculate
-      { Fl_Output* o = new Fl_Output(185, 307, 55, 0, "Price:");
-        o->box(FL_DOWN_FRAME);
-        o->color(FL_BACKGROUND2_COLOR);
-        o->selection_color(FL_SELECTION_COLOR);
-        o->labeltype(FL_NORMAL_LABEL);
-        o->labelfont(0);
-        o->labelsize(14);
-        o->labelcolor(FL_FOREGROUND_COLOR);
-        o->align(Fl_Align(FL_ALIGN_TOP_LEFT));
-        o->when(FL_WHEN_RELEASE);
-      } // Fl_Output* o
-      { lbl_average_price_calculate = new Fl_Output(225, 290, 105, 20);
+      { lbl_average_price_calculate = new Fl_Output(225, 290, 105, 20, "Price:");
         lbl_average_price_calculate->box(FL_DOWN_FRAME);
         lbl_average_price_calculate->color(FL_BACKGROUND2_COLOR);
         lbl_average_price_calculate->selection_color(FL_SELECTION_COLOR);
@@ -562,43 +453,21 @@ Fl_Double_Window* make_window() {
         lbl_average_price_calculate->labelfont(0);
         lbl_average_price_calculate->labelsize(14);
         lbl_average_price_calculate->labelcolor(FL_FOREGROUND_COLOR);
-        lbl_average_price_calculate->align(Fl_Align(FL_ALIGN_TOP));
+        lbl_average_price_calculate->align(Fl_Align(FL_ALIGN_LEFT));
         lbl_average_price_calculate->when(FL_WHEN_RELEASE);
       } // Fl_Output* lbl_average_price_calculate
-      { Fl_Output* o = new Fl_Output(350, 310, 71, 0, "Units:");
-        o->box(FL_DOWN_FRAME);
-        o->color(FL_BACKGROUND2_COLOR);
-        o->selection_color(FL_SELECTION_COLOR);
-        o->labeltype(FL_NORMAL_LABEL);
-        o->labelfont(0);
-        o->labelsize(15);
-        o->labelcolor(FL_FOREGROUND_COLOR);
-        o->align(Fl_Align(FL_ALIGN_TOP_LEFT));
-        o->when(FL_WHEN_RELEASE);
-      } // Fl_Output* o
-      { lbl_units_calculate = new Fl_Output(394, 290, 96, 20);
+      { lbl_units_calculate = new Fl_Output(394, 290, 96, 20, "Units:");
         lbl_units_calculate->box(FL_DOWN_FRAME);
         lbl_units_calculate->color(FL_BACKGROUND2_COLOR);
         lbl_units_calculate->selection_color(FL_SELECTION_COLOR);
         lbl_units_calculate->labeltype(FL_NORMAL_LABEL);
         lbl_units_calculate->labelfont(0);
-        lbl_units_calculate->labelsize(14);
+        lbl_units_calculate->labelsize(15);
         lbl_units_calculate->labelcolor(FL_FOREGROUND_COLOR);
-        lbl_units_calculate->align(Fl_Align(FL_ALIGN_TOP));
+        lbl_units_calculate->align(Fl_Align(FL_ALIGN_LEFT));
         lbl_units_calculate->when(FL_WHEN_RELEASE);
       } // Fl_Output* lbl_units_calculate
-      { Fl_Output* o = new Fl_Output(289, 265, 110, 0, "Trip distance:");
-        o->box(FL_DOWN_FRAME);
-        o->color(FL_BACKGROUND2_COLOR);
-        o->selection_color(FL_SELECTION_COLOR);
-        o->labeltype(FL_NORMAL_LABEL);
-        o->labelfont(0);
-        o->labelsize(14);
-        o->labelcolor(FL_FOREGROUND_COLOR);
-        o->align(Fl_Align(FL_ALIGN_TOP_LEFT));
-        o->when(FL_WHEN_RELEASE);
-      } // Fl_Output* o
-      { lbl_distance_calculate = new Fl_Output(390, 245, 100, 20);
+      { lbl_distance_calculate = new Fl_Output(390, 245, 100, 20, "Trip distance:");
         lbl_distance_calculate->box(FL_DOWN_FRAME);
         lbl_distance_calculate->color(FL_BACKGROUND2_COLOR);
         lbl_distance_calculate->selection_color(FL_SELECTION_COLOR);
@@ -606,29 +475,18 @@ Fl_Double_Window* make_window() {
         lbl_distance_calculate->labelfont(0);
         lbl_distance_calculate->labelsize(14);
         lbl_distance_calculate->labelcolor(FL_FOREGROUND_COLOR);
-        lbl_distance_calculate->align(Fl_Align(FL_ALIGN_TOP));
+        lbl_distance_calculate->align(Fl_Align(FL_ALIGN_LEFT));
         lbl_distance_calculate->when(FL_WHEN_RELEASE);
       } // Fl_Output* lbl_distance_calculate
-      { Fl_Output* o = new Fl_Output(10, 310, 81, 0, "Co2 emission:");
-        o->box(FL_DOWN_FRAME);
-        o->color(FL_BACKGROUND2_COLOR);
-        o->selection_color(FL_SELECTION_COLOR);
-        o->labeltype(FL_NORMAL_LABEL);
-        o->labelfont(0);
-        o->labelsize(13);
-        o->labelcolor(FL_FOREGROUND_COLOR);
-        o->align(Fl_Align(FL_ALIGN_TOP_LEFT));
-        o->when(FL_WHEN_RELEASE);
-      } // Fl_Output* o
-      { lbl_co2emission_calculate = new Fl_Output(95, 290, 75, 20);
+      { lbl_co2emission_calculate = new Fl_Output(95, 290, 75, 20, "Co2 emission:");
         lbl_co2emission_calculate->box(FL_DOWN_FRAME);
         lbl_co2emission_calculate->color(FL_BACKGROUND2_COLOR);
         lbl_co2emission_calculate->selection_color(FL_SELECTION_COLOR);
         lbl_co2emission_calculate->labeltype(FL_NORMAL_LABEL);
         lbl_co2emission_calculate->labelfont(0);
-        lbl_co2emission_calculate->labelsize(14);
+        lbl_co2emission_calculate->labelsize(13);
         lbl_co2emission_calculate->labelcolor(FL_FOREGROUND_COLOR);
-        lbl_co2emission_calculate->align(Fl_Align(FL_ALIGN_TOP));
+        lbl_co2emission_calculate->align(Fl_Align(FL_ALIGN_LEFT));
         lbl_co2emission_calculate->when(FL_WHEN_RELEASE);
       } // Fl_Output* lbl_co2emission_calculate
       { Fl_Output* o = new Fl_Output(150, 257, 200, 0, "Trip Info");
@@ -642,72 +500,39 @@ Fl_Double_Window* make_window() {
         o->align(Fl_Align(FL_ALIGN_TOP));
         o->when(FL_WHEN_RELEASE);
       } // Fl_Output* o
-      { lbl_urban_price_calculate = new Fl_Output(85, 315, 85, 20);
+      { lbl_urban_price_calculate = new Fl_Output(85, 315, 85, 20, "Urban price:");
         lbl_urban_price_calculate->box(FL_DOWN_FRAME);
         lbl_urban_price_calculate->color(FL_BACKGROUND2_COLOR);
         lbl_urban_price_calculate->selection_color(FL_SELECTION_COLOR);
         lbl_urban_price_calculate->labeltype(FL_NORMAL_LABEL);
         lbl_urban_price_calculate->labelfont(0);
-        lbl_urban_price_calculate->labelsize(14);
+        lbl_urban_price_calculate->labelsize(13);
         lbl_urban_price_calculate->labelcolor(FL_FOREGROUND_COLOR);
-        lbl_urban_price_calculate->align(Fl_Align(FL_ALIGN_TOP));
+        lbl_urban_price_calculate->align(Fl_Align(FL_ALIGN_LEFT));
         lbl_urban_price_calculate->when(FL_WHEN_RELEASE);
       } // Fl_Output* lbl_urban_price_calculate
-      { Fl_Output* o = new Fl_Output(171, 335, 100, 0, "Exurban price:");
-        o->box(FL_DOWN_FRAME);
-        o->color(FL_BACKGROUND2_COLOR);
-        o->selection_color(FL_SELECTION_COLOR);
-        o->labeltype(FL_NORMAL_LABEL);
-        o->labelfont(0);
-        o->labelsize(12);
-        o->labelcolor(FL_FOREGROUND_COLOR);
-        o->align(Fl_Align(FL_ALIGN_TOP_LEFT));
-        o->when(FL_WHEN_RELEASE);
-      } // Fl_Output* o
-      { lbl_exurban_price_calculate = new Fl_Output(260, 315, 70, 20);
+      { lbl_exurban_price_calculate = new Fl_Output(260, 315, 70, 20, "Exurban price:");
         lbl_exurban_price_calculate->box(FL_DOWN_FRAME);
         lbl_exurban_price_calculate->color(FL_BACKGROUND2_COLOR);
         lbl_exurban_price_calculate->selection_color(FL_SELECTION_COLOR);
         lbl_exurban_price_calculate->labeltype(FL_NORMAL_LABEL);
         lbl_exurban_price_calculate->labelfont(0);
-        lbl_exurban_price_calculate->labelsize(14);
+        lbl_exurban_price_calculate->labelsize(12);
         lbl_exurban_price_calculate->labelcolor(FL_FOREGROUND_COLOR);
-        lbl_exurban_price_calculate->align(Fl_Align(FL_ALIGN_TOP));
+        lbl_exurban_price_calculate->align(Fl_Align(FL_ALIGN_LEFT));
         lbl_exurban_price_calculate->when(FL_WHEN_RELEASE);
       } // Fl_Output* lbl_exurban_price_calculate
-      { Fl_Output* o = new Fl_Output(334, 335, 76, 0, "Mixed price:");
-        o->box(FL_DOWN_FRAME);
-        o->color(FL_BACKGROUND2_COLOR);
-        o->selection_color(FL_SELECTION_COLOR);
-        o->labeltype(FL_NORMAL_LABEL);
-        o->labelfont(0);
-        o->labelsize(13);
-        o->labelcolor(FL_FOREGROUND_COLOR);
-        o->align(Fl_Align(FL_ALIGN_TOP_LEFT));
-        o->when(FL_WHEN_RELEASE);
-      } // Fl_Output* o
-      { lbl_mixed_price_calculate = new Fl_Output(414, 315, 76, 20);
+      { lbl_mixed_price_calculate = new Fl_Output(414, 315, 76, 20, "Mixed price:");
         lbl_mixed_price_calculate->box(FL_DOWN_FRAME);
         lbl_mixed_price_calculate->color(FL_BACKGROUND2_COLOR);
         lbl_mixed_price_calculate->selection_color(FL_SELECTION_COLOR);
         lbl_mixed_price_calculate->labeltype(FL_NORMAL_LABEL);
         lbl_mixed_price_calculate->labelfont(0);
-        lbl_mixed_price_calculate->labelsize(14);
+        lbl_mixed_price_calculate->labelsize(13);
         lbl_mixed_price_calculate->labelcolor(FL_FOREGROUND_COLOR);
-        lbl_mixed_price_calculate->align(Fl_Align(FL_ALIGN_TOP));
+        lbl_mixed_price_calculate->align(Fl_Align(FL_ALIGN_LEFT));
         lbl_mixed_price_calculate->when(FL_WHEN_RELEASE);
       } // Fl_Output* lbl_mixed_price_calculate
-      { Fl_Output* o = new Fl_Output(11, 335, 74, 0, "Urban price:");
-        o->box(FL_DOWN_FRAME);
-        o->color(FL_BACKGROUND2_COLOR);
-        o->selection_color(FL_SELECTION_COLOR);
-        o->labeltype(FL_NORMAL_LABEL);
-        o->labelfont(0);
-        o->labelsize(13);
-        o->labelcolor(FL_FOREGROUND_COLOR);
-        o->align(Fl_Align(FL_ALIGN_TOP_LEFT));
-        o->when(FL_WHEN_RELEASE);
-      } // Fl_Output* o
       grp_calculate->end();
     } // Fl_Group* grp_calculate
     { grp_settings = new Fl_Group(0, 20, 490, 360);
@@ -776,18 +601,8 @@ Fl_Double_Window* make_window() {
         o->align(Fl_Align(513));
         o->when(FL_WHEN_RELEASE);
       } // Fl_Output* o
-      { Fl_Output* o = new Fl_Output(60, 105, 110, 0, "Selected file:");
-        o->box(FL_DOWN_FRAME);
-        o->color(FL_BACKGROUND2_COLOR);
-        o->selection_color(FL_SELECTION_COLOR);
-        o->labeltype(FL_NORMAL_LABEL);
-        o->labelfont(0);
-        o->labelsize(19);
-        o->labelcolor(FL_FOREGROUND_COLOR);
-        o->align(Fl_Align(513));
-        o->when(FL_WHEN_RELEASE);
-      } // Fl_Output* o
-      { lbl_selected_db = new Fl_Output(180, 102, 250, 28);
+      { lbl_selected_db = new Fl_Output(180, 102, 250, 28, "Selected file:");
+        lbl_selected_db->labelsize(19);
       } // Fl_Output* lbl_selected_db
       { Fl_Button* o = new Fl_Button(90, 165, 310, 50, "Choose destination and download");
         o->labelsize(16);
@@ -1885,18 +1700,18 @@ void calculate() {
     // get calculated data (converted back to strings)
     std::vector<std::string> calculated_values = business_return_calculate();
     // show them in GUI
-    // clear first so that no overlapping text is visible
+    // clear the value first so stale text is not visible; the box label stays
     std::string tmp = "";
-    lbl_urban_calculate->copy_label(tmp.c_str());
-    lbl_exurban_calculate->copy_label(tmp.c_str());
-    lbl_mixed_calculate->copy_label(tmp.c_str());
-    lbl_co2emission_calculate->copy_label(tmp.c_str());
-    lbl_average_price_calculate->copy_label(tmp.c_str());
-    lbl_urban_price_calculate->copy_label(tmp.c_str());
-    lbl_exurban_price_calculate->copy_label(tmp.c_str());
-    lbl_mixed_price_calculate->copy_label(tmp.c_str());
-    lbl_distance_calculate->copy_label(tmp.c_str());
-    lbl_fuel_price_calculate->copy_label(tmp.c_str());
+    lbl_urban_calculate->value(tmp.c_str());
+    lbl_exurban_calculate->value(tmp.c_str());
+    lbl_mixed_calculate->value(tmp.c_str());
+    lbl_co2emission_calculate->value(tmp.c_str());
+    lbl_average_price_calculate->value(tmp.c_str());
+    lbl_urban_price_calculate->value(tmp.c_str());
+    lbl_exurban_price_calculate->value(tmp.c_str());
+    lbl_mixed_price_calculate->value(tmp.c_str());
+    lbl_distance_calculate->value(tmp.c_str());
+    lbl_fuel_price_calculate->value(tmp.c_str());
     //printf("label ptr: %p, parent: %p, window shown: %d\n", (void*)lbl_urban_calculate, (void*)lbl_urban_calculate->parent(), lbl_urban_calculate->window() ? lbl_urban_calculate->window()->shown() : -1);
     // redraw them
       lbl_urban_calculate->redraw();
@@ -2203,13 +2018,13 @@ void fill_from_dto_calculate() {
   // get DTO info
     std::vector<std::string> car_info_vec = business_return_info();
     // set output lbls to received info
-    // clear first so that no overlapping text is visible
+    // clear the value first so stale text is not visible; the box label stays
     std::string tmp = "";
-    lbl_modelname_calculate->copy_label(tmp.c_str());
-    lbl_engine_calculate->copy_label(tmp.c_str());
-    lbl_gearbox_calculate->copy_label(tmp.c_str());
-    lbl_class_calculate->copy_label(tmp.c_str());
-    lbl_fueltype_calculate->copy_label(tmp.c_str());
+    lbl_modelname_calculate->value(tmp.c_str());
+    lbl_engine_calculate->value(tmp.c_str());
+    lbl_gearbox_calculate->value(tmp.c_str());
+    lbl_class_calculate->value(tmp.c_str());
+    lbl_fueltype_calculate->value(tmp.c_str());
     txt_urban_usage->value(tmp.c_str());
     txt_exurban_usage->value(tmp.c_str());
     txt_mixed_usage->value(tmp.c_str());
