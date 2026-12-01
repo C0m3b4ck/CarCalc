@@ -1,4 +1,4 @@
-[🇵🇱 Polska wersja interfejsu](translations/polski.trs) · [Translation guide](translations/README.md)
+[🇵🇱 Polska wersja dokumentu](README_PL.md) · [Translation guide](translations/README.md)
 
 [![Total downloads](https://img.shields.io/github/downloads/C0m3b4ck/CarCalc/total?style=flat-square)](https://github.com/C0m3b4ck/CarCalc/releases)
 [![Latest release](https://img.shields.io/github/v/release/C0m3b4ck/CarCalc?style=flat-square)](https://github.com/C0m3b4ck/CarCalc/releases/latest)
@@ -8,9 +8,7 @@
 
 # CarCalc
 
-A small, power-conscious car calculator built with FLTK and SQLite. Pick a car
-from an official French vehicle dataset and calculate fuel usage, CO₂ emissions
-and trip costs. Everything runs locally — no server, runtime or installer.
+A light program for calculating various car-related values such as Co2 emissions or fuel usage and cost. Has all car engines and gearboxes registered in the EU (French ADEME dataset).
 
 # Supported OSes
 
@@ -27,18 +25,18 @@ next to the executable.
 
 | OS | Package |
 |---|---|
-| Windows 2000 – 11 (32-bit) | `CarCalc-x86.exe` |
-| Windows x64 | `CarCalc-x64.exe` |
-| Windows ARM64 | `CarCalc-arm64.exe` |
-| Windows Mobile / CE | `CarCalc-mobile-arm920.exe` |
+| Windows (from 2000 to 11) x64 | `CarCalc-x64.exe` |
+| Windows (from 2000 to 11) 32-bit (x86) | `CarCalc-x86.exe` |
+| Windows ARM64 (experimental) | `CarCalc-arm64.exe` |
+| Windows Mobile / CE (experimental) | `CarCalc-mobile-arm920.exe` |
 | Linux x86 / x64 / ARM64 | `CarCalc` |
-| macOS 10.15+ (x64) | `CarCalc` |
+| macOS 10.15+ (x64) (experimental and untested) | `CarCalc` |
 
 # Principles
 
-- Fast, native and offline — all lookups are local SQLite queries
-- Portable — no installer, no external runtime, no account
-- Privacy-conscious — no tracking; the network is used only for optional data downloads
+- Fast, native and offline. FLTK used for minimal resource usage. No external server, API or website needed for program functionality.
+- Portable. Does not require an installer or the user to manage any dependencies, supports 3 major systems (Linux, Windows, MacOS)
+- Privacy-conscious. No external API lookups, no tracking, no telemetry.
 - Resize-aware UI that scales from small windows up to large displays
 
 # Features
@@ -49,7 +47,7 @@ next to the executable.
 - Trip-distance fuel and cost calculations
 - Localized datasets (`cars.db`, `cars_en.db`, `cars_pl.db`) and drop-in
   `.trs` translations
-- Optional government fuel-price data
+- Optional government fuel-price data downloaded from the Internet
 
 # Download
 
@@ -97,8 +95,7 @@ dataset (Licence Ouverte / Open Licence 2.0): official fuel consumption, CO₂
 emissions and vehicle specifications, updated quarterly. See
 [`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md) for attribution.
 
-Want another language? Drop a `.trs` file into [`translations/`](translations/)
-— the language dropdown picks it up automatically. The format is documented in
+Want another language? Drop a `.trs` file into [`translations/`](translations/). The language dropdown picks it up automatically. If you want to add your own translation, see
 [`translations/README.md`](translations/README.md).
 
 # Screenshots
@@ -113,7 +110,7 @@ Started on October 13th 2026 by C0m3b4ck.
 
 # Bugs
 
-No known open bugs as of Release 1.0.0. Please report issues on GitHub.
+No known open bugs as of Release 1.0.2. Please report issues on GitHub.
 
 # Licenses
 
@@ -123,5 +120,5 @@ No known open bugs as of Release 1.0.0. Please report issues on GitHub.
 # Credits
 
 CarCalc is based in part on the work of the FLTK project (https://www.fltk.org).
-Thanks to the FLTK, SQLite and MinGW-w64 teams and to ADEME for the open Car
+Thanks to the FLTK, SQLite, wget and MinGW-w64 teams and to ADEME for the open Car
 Labelling data.
