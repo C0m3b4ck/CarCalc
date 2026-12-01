@@ -12,8 +12,7 @@ A light program for calculating various car-related values such as Co2 emissions
 
 # Supported OSes
 
-![Windows 2000+](https://img.shields.io/badge/Windows-2000%2B-0078D6?style=flat-square)
-![Windows x64](https://img.shields.io/badge/Windows-x64-0078D6?style=flat-square)
+![Windows 2000+ x64 and x86](https://img.shields.io/badge/Windows-2000%2B%20x64%20and%20x86-0078D6?style=flat-square)   
 ![Windows ARM64](https://img.shields.io/badge/Windows-ARM64-0078D6?style=flat-square)
 ![Windows Mobile](https://img.shields.io/badge/Windows%20Mobile-ARM920T-0078D6?style=flat-square)
 ![Linux](https://img.shields.io/badge/Linux-x86%20%7C%20x64%20%7C%20ARM64-333333?style=flat-square)
