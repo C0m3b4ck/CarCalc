@@ -641,6 +641,7 @@ cp -a "$REPO/external_libraries/fltk-1.4.5/." "$FLTK_SRC/"
 
 python3 - "$FLTK_SRC" <<'PY'
 from pathlib import Path
+import re
 import sys
 
 src = Path(sys.argv[1])
@@ -652,8 +653,66 @@ def replace(name, old, new):
         raise SystemExit("unexpected FLTK source: %s" % name)
     path.write_text(text.replace(old, new, 1), encoding="utf-8", errors="surrogateescape")
 
+def regex_replace(name, pattern, new):
+    path = src / name
+    text = path.read_text(encoding="utf-8", errors="surrogateescape")
+    result, count = re.subn(pattern, new, text, count=1, flags=re.S)
+    if count != 1:
+        raise SystemExit("unexpected FLTK source: %s" % name)
+    path.write_text(result, encoding="utf-8", errors="surrogateescape")
+
 replace("src/Fl_Help_View.cxx", "    rewind(fp);", "    fseek(fp, 0, SEEK_SET);")
 replace("src/Fl_Timeout.cxx", "#if !HAVE_TRUNC", "#if 0 /* CeGCC math.h declares trunc */")
+
+# Windows CE images (including the QEMU CE7 test image) often have no IMM32.
+# FLTK treats that optional IME DLL as fatal, so continue with null IME hooks.
+replace(
+    "src/Fl_win32.cxx",
+    """  s_imm_module = LoadLibrary("IMM32.DLL");
+  if (!s_imm_module)
+    Fl::fatal("FLTK Lib Error: IMM32.DLL file not found!\\n\\n"
+              "Please check your input method manager library accessibility.");
+""",
+    """  s_imm_module = LoadLibrary("IMM32.DLL");
+  if (!s_imm_module) {
+    /* IMM32 is optional on Windows CE; continue without IME support. */
+    return;
+  }
+""",
+)
+
+# CE's coredll has no enhanced-metafile APIs. Fl_Copy_Surface is unused by
+# CarCalc, so replace its EMF-based implementation with a plain memory DC.
+regex_replace(
+    "src/drivers/GDI/Fl_GDI_Copy_Surface_Driver.cxx",
+    r"Fl_GDI_Copy_Surface_Driver::Fl_GDI_Copy_Surface_Driver\(int w, int h\).*?\n\}\n\n\nFl_GDI_Copy_Surface_Driver::~Fl_GDI_Copy_Surface_Driver\(\) \{.*?\n\}\n",
+    """Fl_GDI_Copy_Surface_Driver::Fl_GDI_Copy_Surface_Driver(int w, int h) : Fl_Copy_Surface_Driver(w, h) {
+  driver(Fl_Graphics_Driver::newMainGraphicsDriver());
+  oldgc = (HDC)Fl_Surface_Device::surface()->driver()->gc();
+  /* Windows CE has no enhanced-metafile APIs; use a plain memory DC. */
+  gc = CreateCompatibleDC(NULL);
+  if (gc != NULL) {
+    SetTextAlign(gc, TA_BASELINE|TA_LEFT);
+    SetBkMode(gc, TRANSPARENT);
+  }
+}
+
+Fl_GDI_Copy_Surface_Driver::~Fl_GDI_Copy_Surface_Driver() {
+  if (oldgc == (HDC)Fl_Surface_Device::surface()->driver()->gc()) oldgc = NULL;
+  if (gc != NULL) DeleteDC(gc);
+  Fl_Surface_Device::surface()->driver()->gc(oldgc);
+  delete driver();
+}
+""",
+)
+
+# Disable the EMF clipboard paste branch; CE has no GetEnhMetaFileHeader or
+# PlayEnhMetaFile exports.
+regex_replace(
+    "src/Fl_win32.cxx",
+    r"\} else if \(\(h = GetClipboardData\(CF_ENHMETAFILE\)\)\) \{.*?\n      \}\n      if \(rgb \|\| image\) \{",
+    "} else if (0) {}\n      if (rgb || image) {",
+)
 PY
 
 cat > "$CE_BUILD_DIR/toolchain.cmake" <<EOF
