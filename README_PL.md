@@ -4,7 +4,7 @@
 [![Najnowsze wydanie](https://img.shields.io/github/v/release/C0m3b4ck/CarCalc?style=flat-square)](https://github.com/C0m3b4ck/CarCalc/releases/latest)
 [![Licencja: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square)](LICENSE)
 
-<a href="https://sourceforge.net/p/carcalc-c0m3b4ck/"><img alt="Pobierz CarCalc" src="https://sourceforge.net/sflogo.php?type=18&amp;group_id=4182603" width=200></a>
+[![SourceForge](https://img.shields.io/badge/SourceForge-CarCalc-F47C20?style=for-the-badge&logo=sourceforge&logoColor=white)](https://sourceforge.net/projects/carcalc-c0m3b4ck/)
 
 **🇪🇺 Stworzone w Europie 🇪🇺**
 
