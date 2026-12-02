@@ -1,8 +1,10 @@
-[🇵🇱 Polska wersja dokumentu](README_PL.md) · [Translation guide](translations/README.md)
+[🇵🇱 Polska wersja dokumentu](README_PL.md) · [Translation guide](translations/README.md) · [SourceForge](https://sourceforge.net/projects/carcalc-c0m3b4ck/)
 
 [![Total downloads](https://img.shields.io/github/downloads/C0m3b4ck/CarCalc/total?style=flat-square)](https://github.com/C0m3b4ck/CarCalc/releases)
 [![Latest release](https://img.shields.io/github/v/release/C0m3b4ck/CarCalc?style=flat-square)](https://github.com/C0m3b4ck/CarCalc/releases/latest)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square)](LICENSE)
+
+<a href="https://sourceforge.net/p/carcalc-c0m3b4ck/"><img alt="Download CarCalc" src="https://sourceforge.net/sflogo.php?type=18&amp;group_id=4182603" width=200></a>
 
 **🇪🇺 Made in Europe 🇪🇺**
 
@@ -12,11 +14,20 @@ A light program for calculating various car-related values such as Co2 emissions
 
 # Supported OSes
 
-![Windows 2000+ x64 and x86](https://img.shields.io/badge/Windows-2000%2B%20x64%20and%20x86-0078D6?style=flat-square)   
+![Windows x64](https://img.shields.io/badge/Windows-x64-0078D6?style=flat-square)
+![Windows x86](https://img.shields.io/badge/Windows-x86-0078D6?style=flat-square)
 ![Windows ARM64](https://img.shields.io/badge/Windows-ARM64-0078D6?style=flat-square)
 ![Windows Mobile](https://img.shields.io/badge/Windows%20Mobile-ARM920T-0078D6?style=flat-square)
 ![Linux](https://img.shields.io/badge/Linux-x86%20%7C%20x64%20%7C%20ARM64-333333?style=flat-square)
 ![macOS](https://img.shields.io/badge/macOS-10.15%2B-333333?style=flat-square)
+
+<div align="center">
+
+<img src="https://raw.githubusercontent.com/C0m3b4ck/Bookworm-VisualBasic/main/badges/2000professional.svg" alt="Windows 2000 Professional" width="96" /><img src="https://raw.githubusercontent.com/C0m3b4ck/Bookworm-VisualBasic/main/badges/xp.svg" alt="Windows XP" width="96" /><img src="https://raw.githubusercontent.com/C0m3b4ck/Bookworm-VisualBasic/main/badges/vista.svg" alt="Windows Vista" width="96" /><img src="https://raw.githubusercontent.com/C0m3b4ck/Bookworm-VisualBasic/main/badges/7.svg" alt="Windows 7" width="96" /><img src="https://raw.githubusercontent.com/C0m3b4ck/Bookworm-VisualBasic/main/badges/8.svg" alt="Windows 8" width="96" /><img src="https://raw.githubusercontent.com/C0m3b4ck/Bookworm-VisualBasic/main/badges/10.svg" alt="Windows 10" width="96" /><img src="https://raw.githubusercontent.com/C0m3b4ck/Bookworm-VisualBasic/main/badges/11.svg" alt="Windows 11" width="96" /><img src="https://raw.githubusercontent.com/C0m3b4ck/Bookworm-VisualBasic/main/badges/mobile.svg" alt="Windows Mobile" width="96" />
+
+</div>
+
+<sub>Compatibility badges from <a href="https://github.com/C0m3b4ck/Bookworm-VisualBasic">Bookworm-VisualBasic</a>; visual indicator only. CarCalc is not endorsed or certified by Microsoft.</sub>
 
 Windows packages are self-contained: FLTK and SQLite are statically linked, so
 no DLLs or runtime install are needed. Keep `cars.db` (or a localized copy)
@@ -24,8 +35,9 @@ next to the executable.
 
 | OS | Package |
 |---|---|
-| Windows (from 2000 to 11) x64 | `CarCalc-x64.exe` |
-| Windows (from 2000 to 11) 32-bit (x86) | `CarCalc-x86.exe` |
+| Windows 2000 – 11 (x64) | `CarCalc-x64.exe` |
+| Windows 2000 – 11 (x64 legacy) | `CarCalc-x64-legacy.exe` |
+| Windows 2000 – 11 (32-bit x86) | `CarCalc-x86.exe` |
 | Windows ARM64 (experimental) | `CarCalc-arm64.exe` |
 | Windows Mobile / CE (experimental) | `CarCalc-mobile-arm920.exe` |
 | Linux x86 / x64 / ARM64 | `CarCalc` |
@@ -47,6 +59,15 @@ next to the executable.
 - Localized datasets (`cars.db`, `cars_en.db`, `cars_pl.db`) and drop-in
   `.trs` translations
 - Optional government fuel-price data downloaded from the Internet
+
+# Translations
+
+| Language | File | Database |
+|---|---|---|
+| English | [`english.trs`](translations/english.trs) | `cars_en.db` |
+| Polski | [`polski.trs`](translations/polski.trs) | `cars_pl.db` |
+
+CarCalc loads every `.trs` file from [`translations/`](translations/) automatically. To add your own language, copy one of the files above, set `name=` and `database=` in `[language]`, then translate the labels under `[labels]`. The full format is documented in [`translations/README.md`](translations/README.md).
 
 # Download
 
@@ -93,9 +114,6 @@ CarCalc uses the French [ADEME Car Labelling](https://www.data.gouv.fr/datasets/
 dataset (Licence Ouverte / Open Licence 2.0): official fuel consumption, CO₂
 emissions and vehicle specifications, updated quarterly. See
 [`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md) for attribution.
-
-Want another language? Drop a `.trs` file into [`translations/`](translations/). The language dropdown picks it up automatically. If you want to add your own translation, see
-[`translations/README.md`](translations/README.md).
 
 # Screenshots
 
